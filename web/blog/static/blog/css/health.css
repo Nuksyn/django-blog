@@ -4,3 +4,54 @@
 .tabs a { padding: 7px 16px; border: 1px solid var(--line); border-radius: 99px; font-size: 14px; }
 .tabs a:hover { border-color: var(--acc); }
 .tabs a[aria-current] { border-color: var(--acc); background: var(--acc); color: var(--bg); }
+
+/* Hero drawing: the rowing canal in Plovdiv. The shared part is in scene.css. */
+.rise { animation: rise 1.6s cubic-bezier(.2, .8, .3, 1) backwards; }
+.turn { animation: turn 60s linear infinite; }
+.twinkle { fill: var(--acc2); stroke: none; animation: twinkle 3s ease-in-out infinite alternate; }
+.draw.long { animation-duration: 1.8s; fill: none; stroke: light-dark(#d98a92, #d58088); }
+.pulse { fill: none; stroke: light-dark(#c4505c, #f0949c); stroke-width: 12; stroke-dasharray: 0 100; animation: pulse 5s linear infinite; }
+/* nature has its own soft colours: blue water, green trees and grass */
+.scene { --water: light-dark(#d2e6f8, #1c3348); --wave: light-dark(#7db0de, #5b8fbf); --grass: light-dark(#e0eedb, #1d2c20); --leaf: light-dark(#c3dfba, #2c4a30); --green: light-dark(#629a5c, #83b87c); }
+.water { fill: var(--water); stroke: var(--wave); }
+.bank { fill: var(--grass); stroke: none; }
+.path { fill: light-dark(#d9d8dc, #34323a); stroke: light-dark(#b3b1b9, #55525e); }
+.trees { fill: var(--leaf); stroke: var(--green); stroke-width: 2.5; }
+.near { fill: var(--leaf); stroke: var(--green); }
+.bark { fill: light-dark(#d6c4b2, #4a3b30); stroke: light-dark(#92785f, #a78a70); }
+.wood { fill: var(--grass); stroke-opacity: .45; }
+.thin { fill: none; stroke-width: 1.5; }
+.buoys { fill: none; stroke: var(--wave); stroke-width: 5; stroke-dasharray: 0 38; }
+.boat { animation: boat 45s linear -9s infinite; }
+.row { animation: row 1.1s ease-in-out infinite alternate; }
+.oar { fill: none; stroke: var(--acc2); stroke-width: 4; transform-origin: 14px -14px; animation: row 1.1s ease-in-out infinite alternate; }
+@keyframes boat { from { transform: translateX(-150px); } to { transform: translateX(2050px); } }
+@keyframes row { from { transform: rotate(-14deg); } to { transform: rotate(16deg); } }
+.road { fill: none; stroke-width: 4.5; stroke-dasharray: 46 34; animation: road .26s linear infinite; }
+.wind { fill: none; stroke: var(--acc2); stroke-dasharray: 60 140; animation: wind .7s linear infinite; }
+/* running: one stride takes --stride; the far arm and leg are half a stride behind */
+.run { --stride: .52s; fill: none; stroke-width: 7; animation: run calc(var(--stride) / 4) ease-in-out calc(var(--stride) * -.3) infinite alternate; }
+.run circle { fill: var(--bg); }
+.thigh { transform: rotate(-28deg); animation: thigh var(--stride) linear infinite; }
+.shin { transform: rotate(12deg); animation: shin var(--stride) linear infinite; }
+.upper { transform: rotate(48deg); animation: upper calc(var(--stride) / 2) ease-in-out infinite alternate; }
+.fore { transform: rotate(-80deg); animation: fore calc(var(--stride) / 2) ease-in-out infinite alternate; }
+.far .thigh { transform: rotate(26deg); } .far .shin { transform: rotate(50deg); } .far .upper { transform: rotate(-38deg); }
+.far .thigh, .far .shin, .far .upper, .far .fore { animation-delay: calc(var(--stride) / -2); }
+@keyframes thigh { 0%, 100% { transform: rotate(-36deg); } 20% { transform: rotate(-6deg); } 42% { transform: rotate(38deg); } 58% { transform: rotate(22deg); } 75% { transform: rotate(-34deg); } 90% { transform: rotate(-62deg); } }
+@keyframes shin { 0%, 100% { transform: rotate(12deg); } 20% { transform: rotate(20deg); } 42% { transform: rotate(14deg); } 58% { transform: rotate(78deg); } 75% { transform: rotate(98deg); } 90% { transform: rotate(52deg); } }
+@keyframes upper { from { transform: rotate(48deg); } to { transform: rotate(-38deg); } }
+@keyframes fore { from { transform: rotate(-80deg); } to { transform: rotate(-102deg); } }
+@keyframes rise { from { transform: translateY(230px); } }
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes twinkle { to { opacity: .3; } }
+@keyframes pulse { to { stroke-dashoffset: -100; } }
+@keyframes road { to { stroke-dashoffset: 80; } }
+@keyframes wind { to { stroke-dashoffset: 200; } }
+@keyframes run { to { transform: translateY(-8px); } }
+/* phones: zoom in on the runner, and the sun and moon move closer */
+@media (max-width: 700px) {
+  .scene { width: 190%; margin: 10px 0 0 -45%; }
+  .scene .left { transform: translateX(370px); }
+  .scene .night { transform: translateX(-400px); }
+}

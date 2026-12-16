@@ -1,0 +1,7 @@
+/* Projects hero. The shared part is in scene.css. */
+/* phones: zoom in on the laptop; Tux moves in next to the router */
+@media (max-width: 700px) {
+  .scene { width: 240%; margin: 10px 0 0 -82%; }
+  .scene .right, .scene .left { display: none; }
+  .scene .tux { transform: translate(1318px, 400px) scale(4.7); }
+}

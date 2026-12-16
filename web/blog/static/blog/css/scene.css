@@ -1,0 +1,35 @@
+/* Shared by the hero drawings on Projects and Health. Same background as the Tech brain map. */
+.top { margin-bottom: 30px; background: radial-gradient(ellipse at center, var(--bg), var(--panel) 80%); }
+.top { overflow: hidden; }
+.hero { position: relative; }
+.title { max-width: 1080px; margin: auto; padding: 0 24px; }
+.title h1 { margin: 0; font-size: clamp(34px, 5vw, 54px); }
+.title p { margin: 4px 0 0; color: var(--mute); }
+.scene { display: block; width: 100%; max-width: none; margin-top: -4.5vw; border-bottom: 1px solid var(--line); fill: var(--bg); stroke: var(--acc); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.title { position: relative; z-index: 1; }
+.bold { stroke-width: 4.5; }
+.link { fill: none; stroke-width: 2; stroke-opacity: .45; }
+.link.strong { stroke-width: 3.5; stroke-opacity: 1; }
+.node { fill: var(--acc); stroke: none; }
+.dots { fill: none; stroke: var(--acc2); stroke-width: 9; stroke-dasharray: 0 50; animation: flow 2.2s linear infinite; }
+.dots.slow { stroke-width: 6; stroke-dasharray: 0 100; animation: flow2 6s linear infinite; }
+.led { fill: var(--acc2); stroke: none; animation: blink 2.4s steps(1) infinite; }
+.cursor { stroke: var(--acc2); stroke-width: 7; animation: blink 1.2s steps(1) infinite; }
+.steam { fill: none; stroke: var(--acc2); animation: steam 3s ease-in-out infinite alternate; }
+.tick { fill: none; stroke: var(--acc2); stroke-width: 7; }
+.shield { animation: bob 3s ease-in-out infinite alternate; }
+.tux { fill: var(--acc); stroke: none; }
+@keyframes flow { to { stroke-dashoffset: -50; } }
+@keyframes flow2 { to { stroke-dashoffset: -100; } }
+@keyframes blink { 50% { opacity: .25; } }
+@keyframes steam { from { opacity: .9; } to { opacity: .2; transform: translateY(-8px); } }
+@keyframes bob { to { transform: translateY(-9px); } }
+/* Arriving: .pop grows into place, .draw draws a line, --d is the delay. Pointing at an item makes it grow a little. */
+.pop { transform-box: fill-box; transform-origin: 50% 100%; transition: scale .25s; animation: pop .7s cubic-bezier(.3, 1.5, .5, 1) var(--d, 0s) backwards; }
+.pop.mid { transform-origin: 50% 50%; }
+.pop:hover { scale: 1.06; }
+.draw { stroke-dasharray: 1; animation: draw .7s ease-out var(--d, 0s) backwards; }
+.late { animation: late .6s var(--d, 2s) backwards; }
+@keyframes pop { from { opacity: 0; transform: scale(0); } }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes late { from { opacity: 0; } }
