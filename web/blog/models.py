@@ -29,6 +29,9 @@ class Category(models.Model):
     def get_absolute_url(self):
         return reverse("page", args=[self.get_path()])
 
+    def published_posts(self):
+        return self.posts.filter(status=Post.Status.PUBLISHED).order_by("-published_at")
+
 
 class Post(models.Model):
     class Status(models.TextChoices):

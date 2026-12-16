@@ -3,10 +3,6 @@
 {% block title %}{{ category.name }}{% endblock %}
 
 {% block content %}
-  <p><a href="{% url 'home' %}">All posts</a></p>
-  <h1>{{ category.name }}</h1>
-  {% for child in category.children.all %}
-    <p><a href="{{ child.get_absolute_url }}">{{ child.name }}</a></p>
-  {% endfor %}
-  {% include "blog/_post_list.html" %}
+  <h1 class="page-title">{{ category.name }}</h1>
+  {% include "blog/_category.html" %}
 {% endblock %}

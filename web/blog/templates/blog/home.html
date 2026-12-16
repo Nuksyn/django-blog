@@ -1,6 +1,53 @@
 {% extends "blog/base.html" %}
+{% load static %}
+
+{% block css %}<link rel="stylesheet" href="{% static 'blog/css/home.css' %}">{% endblock %}
+{% block js %}<script src="{% static 'blog/js/strip.js' %}"></script>{% endblock %}
 
 {% block content %}
-  <h1>Latest posts</h1>
-  {% include "blog/_post_list.html" %}
+  <div class="strip-box">
+    <div class="home-top">
+      <h1>Latest posts</h1>
+      <div class="strip-buttons">
+        <button type="button" data-go="-1" aria-label="Previous">←</button>
+        <button type="button" data-go="1" aria-label="Next">→</button>
+      </div>
+    </div>
+    <div class="strip" tabindex="0" data-deg="20" data-scale=".9" data-op=".45">
+      {% for post in posts|slice:":6" %}
+        <a class="card" href="{{ post.get_absolute_url }}">
+          <small class="mono accent">{{ forloop.counter|stringformat:"02d" }} · {{ post.category.name|lower }}</small>
+          <b>{{ post.title }}</b>
+          <span class="muted">{{ post.body_html|striptags|truncatewords:14|safe }}</span>
+          <time datetime="{{ post.published_at|date:'Y-m-d' }}">{{ post.published_at|date:"M d, Y" }}</time>
+        </a>
+      {% empty %}
+        <p>No posts yet.</p>
+      {% endfor %}
+    </div>
+    <div class="rail"><i></i></div>
+    <p class="hint">hover the cards and scroll · ← → keys work too</p>
+  </div>
+
+  <div class="columns">
+    {% for section in sections %}
+      <section>
+        <div class="column-top">
+          <h2>{{ section.name }}</h2>
+          <a href="{{ section.get_absolute_url }}">see all →</a>
+        </div>
+        {% for post in section.published_posts|slice:":4" %}
+          <a class="line" href="{{ post.get_absolute_url }}"><b>{{ post.title }}</b><span class="mono muted">{{ post.published_at|date:"M d, Y" }}</span></a>
+        {% endfor %}
+        {% for child in section.children.all %}
+          <div class="group">
+            <a class="chip" href="{{ child.get_absolute_url }}">{{ child.name }}</a>
+            {% for post in child.published_posts|slice:":2" %}
+              <a class="line" href="{{ post.get_absolute_url }}"><b>{{ post.title }}</b></a>
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </section>
+    {% endfor %}
+  </div>
 {% endblock %}

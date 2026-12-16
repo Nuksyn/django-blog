@@ -1,0 +1,73 @@
+/* Shared by every page: colours, fonts, header, post rows, article text. */
+
+:root {
+  /* light-dark(light mode, dark mode): the browser picks one, theme.js can override it */
+  color-scheme: light dark;
+  --bg: light-dark(#f3f1f6, #17131d);
+  --panel: light-dark(#e9e5ef, #221c2b);
+  --ink: light-dark(#2a2234, #ece7f2);
+  --mute: light-dark(#6c6279, #a69cb5);
+  --line: light-dark(#ddd7e6, #352c42);
+  --acc: light-dark(#7656a8, #b99de6);
+  --acc2: light-dark(#2f8f83, #66c7b8);
+  --soft2: light-dark(#dcefeb, #1c3935);
+  --code-bg: light-dark(#30263d, #0e0b12);
+  --code-ink: #f3f1f6;
+  --serif: 'Lora', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --mono: 'DM Mono', ui-monospace, monospace;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); }
+img, svg { max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -.01em; line-height: 1.15; }
+code, pre, .mono { font-family: var(--mono); }
+::selection { background: var(--acc); color: var(--bg); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.wrap { max-width: 1080px; margin: auto; padding: 0 24px 90px; }
+.muted { color: var(--mute); }
+.accent { color: var(--acc); }
+.kicker { margin: 0 0 6px; font: 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--acc2); }
+.page-title { font-size: clamp(36px, 5vw, 56px); margin: 6px 0 10px; }
+
+/* Header */
+.header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: baseline; justify-content: space-between; max-width: 1080px; margin: auto; padding: 28px 24px 36px; }
+.brand { font: 600 22px var(--serif); }
+.brand::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .45em; border-radius: 50%; background: var(--acc); }
+.header nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 18px; font-size: 14px; color: var(--mute); }
+#theme { align-self: center; width: 17px; height: 17px; padding: 0; border: 2px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); color: inherit; cursor: pointer; }
+#theme:hover { color: var(--acc); }
+.header nav a:hover { color: var(--acc); }
+.header nav a[aria-current] { color: var(--ink); box-shadow: 0 2px 0 var(--acc2); }
+
+/* Category labels */
+.chip { display: inline-block; font: 12px var(--mono); padding: 2px 9px; border-radius: 99px; background: var(--soft2); color: var(--acc2); }
+
+/* One post per row */
+.post-row { display: grid; grid-template-columns: 120px 1fr auto; gap: 14px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.post-row .chip { justify-self: start; }
+.post-row b { font: 500 19px var(--serif); }
+.post-row:hover b { color: var(--acc); }
+@media (max-width: 600px) { .post-row { grid-template-columns: 1fr; } }
+
+.group-title { font-size: 26px; margin: 44px 0 6px; }
+.group-title a:hover { color: var(--acc); }
+
+/* Article text, made from Markdown */
+.article { max-width: 70ch; }
+.article a { color: var(--acc); text-decoration: underline; }
+.article h2 { font-size: 28px; margin: 1.6em 0 .5em; }
+.article pre { margin: 24px 0 28px; padding: 14px 20px; overflow-x: auto; border-radius: 12px; background: var(--code-bg); color: var(--code-ink); font-size: 14px; line-height: 1.7; }
+.article :not(pre) > code { padding: 1px 6px; border-radius: 6px; background: var(--panel); font-size: .9em; }
+.article blockquote { margin: 24px 0; padding: 2px 20px; border-left: 3px solid var(--acc2); color: var(--mute); }
+.article table { display: block; overflow-x: auto; border-collapse: collapse; }
+.article th, .article td { padding: 8px 14px; border-bottom: 1px solid var(--line); text-align: left; }

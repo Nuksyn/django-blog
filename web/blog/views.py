@@ -9,15 +9,16 @@ def home(request):
 
 def page(request, path):
     slug = path.split("/")[-1]
+    section = path.split("/")[0]
 
     category = Category.objects.filter(slug=slug).first()
     if category:
         if request.path != category.get_absolute_url():
             return redirect(category)
         posts = category.posts.filter(status=Post.Status.PUBLISHED).order_by("-published_at")
-        return render(request, "blog/category.html", {"category": category, "posts": posts})
+        return render(request, [f"blog/{section}_category.html", "blog/category.html"], {"category": category, "posts": posts})
 
     post = get_object_or_404(Post, slug=slug, status=Post.Status.PUBLISHED)
     if request.path != post.get_absolute_url():
         return redirect(post)
-    return render(request, "blog/post.html", {"post": post})
+    return render(request, [f"blog/{section}_post.html", "blog/post.html"], {"post": post})

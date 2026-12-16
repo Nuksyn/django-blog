@@ -1,0 +1,5 @@
+<article class="article">
+  <p class="kicker"><a href="{{ post.category.get_absolute_url }}">{{ post.category.name }}</a> · {{ post.published_at|date:"j F Y" }}</p>
+  <h1 class="page-title">{{ post.title }}</h1>
+  {{ post.body_html|safe }}
+</article>

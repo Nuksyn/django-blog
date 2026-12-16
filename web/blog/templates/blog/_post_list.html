@@ -1,8 +1,9 @@
 {% for post in posts %}
-  <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
-  <p><a href="{{ post.category.get_absolute_url }}">{{ post.category.name }}</a></p>
-  <p>{{ post.published_at|date:"j F Y" }}</p>
-  <p>{{ post.body_html|striptags|truncatewords:30|safe }}</p>
+  <a class="post-row" href="{{ post.get_absolute_url }}">
+    <span class="chip">{{ post.category.name }}</span>
+    <b>{{ post.title }}</b>
+    <span class="mono muted">{{ post.published_at|date:"M d, Y" }}</span>
+  </a>
 {% empty %}
   <p>No posts yet.</p>
 {% endfor %}

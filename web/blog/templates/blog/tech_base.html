@@ -1,0 +1,17 @@
+{% extends "blog/base.html" %}
+{% load static %}
+
+{% block css %}<link rel="stylesheet" href="{% static 'blog/css/tech.css' %}">{% endblock %}
+
+{% block content %}
+  <div class="docs">
+    <nav class="side" aria-label="Tech articles">
+      <ul id="tree">
+        {% for section in sections %}
+          {% if section.slug == "tech" %}{% include "blog/_tree.html" with category=section kind="root" %}{% endif %}
+        {% endfor %}
+      </ul>
+    </nav>
+    <main>{% block main %}{% endblock %}</main>
+  </div>
+{% endblock %}

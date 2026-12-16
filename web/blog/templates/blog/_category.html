@@ -1,0 +1,7 @@
+{% if posts or not category.children.all %}
+  {% include "blog/_post_list.html" %}
+{% endif %}
+{% for child in category.children.all %}
+  <h2 class="group-title"><a href="{{ child.get_absolute_url }}">{{ child.name }}</a></h2>
+  {% include "blog/_post_list.html" with posts=child.published_posts %}
+{% endfor %}

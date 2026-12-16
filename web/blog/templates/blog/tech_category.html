@@ -1,0 +1,32 @@
+{% extends "blog/tech_base.html" %}
+{% load static %}
+
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block hero %}
+  {% if not category.parent %}
+    <div class="map-title">
+      <h1>{{ category.name }}</h1>
+      <p>Every article, and how it connects.</p>
+    </div>
+    <figure class="map">
+      <svg id="map" aria-hidden="true"></svg>
+      <figcaption>
+        <span><i class="main"></i>category</span>
+        <span><i class="sub"></i>sub-category</span>
+        <span><i></i>article</span>
+        <button id="pause" type="button">Pause motion</button>
+      </figcaption>
+    </figure>
+  {% endif %}
+{% endblock %}
+
+{% block main %}
+  {% if category.parent %}
+    <p class="kicker"><a href="{{ category.parent.get_absolute_url }}">{{ category.parent.name }}</a></p>
+    <h1 class="page-title">{{ category.name }}</h1>
+  {% endif %}
+  {% include "blog/_category.html" %}
+{% endblock %}
+
+{% block js %}{% if not category.parent %}<script src="{% static 'blog/js/brain-map.js' %}"></script>{% endif %}{% endblock %}
