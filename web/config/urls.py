@@ -16,6 +16,9 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from blog.feeds import LatestPostsFeed
+
+
 
 from blog import views
 
@@ -23,5 +26,6 @@ from blog import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home, name='home'),
+    path('feed/', LatestPostsFeed(), name='feed'),
     path('<path:path>/', views.page, name='page'),
 ]

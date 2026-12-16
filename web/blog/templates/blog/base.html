@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;600&family=DM+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="{% static 'blog/css/site.css' %}">
   {% block css %}{% endblock %}
+  <link rel="alternate" type="application/rss+xml" title="My blog" href="{% url 'feed' %}">
   <script src="{% static 'blog/js/theme.js' %}"></script>
 </head>
 <body>
@@ -18,6 +19,7 @@
         {% for section in sections %}
           <a href="{{ section.get_absolute_url }}"{% if section.get_absolute_url in request.path %} aria-current="true"{% endif %}>{{ section.name }}</a>
         {% endfor %}
+        <a href="{% url 'feed' %}">RSS</a>
         <button id="theme" type="button" aria-label="Switch between dark and light mode"></button>
       </nav>
     </header>
