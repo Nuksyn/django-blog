@@ -1,0 +1,22 @@
+/* Contact: Tux waits for a letter. Shared parts are in scene.css and tux.css. */
+.scene { margin-top: -5vw; }
+.post { fill: var(--wood); stroke: var(--wood-line); } .box { fill: var(--soft2); } .flag { fill: light-dark(#d98a92, #b8606c); transform-box: fill-box; transform-origin: 0 100%; transform: rotate(90deg); transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+.letter { transform: translateY(30px); transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+.typing .flag { transform: none; } .typing .letter { transform: translateY(-26px); }
+.way { fill: none; stroke: var(--line); stroke-width: 5; stroke-dasharray: 1 14; } .way.done { stroke: var(--acc2); stroke-dasharray: var(--n, 0) 3; transition: stroke-dasharray .6s; opacity: var(--on, 0); }
+.say1, .say2, .up, .typing .say0, .ready .say1, .ready .down { visibility: hidden; } .ready .say2, .ready .up { visibility: visible; } .typing:not(.ready) .say1 { visibility: visible; }
+.mailman { transform-origin: 12px 24px; animation: wait 2.4s ease-in-out infinite alternate; } .tap { transform-origin: 15px 23.6px; animation: tap .9s ease-in-out infinite; }
+.ready .mailman, .ready .tap { animation: none; } .ready .up { transform-origin: 16px 7px; animation: salute .35s ease-out; }
+@keyframes wait { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+@keyframes tap { 0%, 50%, 100% { transform: none; } 25%, 75% { transform: rotate(-5deg); } }
+@keyframes salute { from { transform: rotate(70deg); } }
+/* the form */
+.write { display: grid; grid-template-columns: 1fr 1.7fr; gap: 24px 64px; align-items: start; padding-top: 14px; }
+.write h2 { margin: 0 0 10px; font-size: 28px; } .write p { margin: 0 0 12px; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+label { display: grid; gap: 6px; font-size: 14px; color: var(--mute); } .wide { grid-column: 1 / -1; }
+input, textarea { width: 100%; padding: 12px 14px; border: 1px solid color-mix(in srgb, var(--mute) 60%, var(--bg)); border-radius: 12px; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); }
+textarea { min-height: 170px; resize: vertical; } input:focus, textarea:focus { outline: 2px solid var(--acc); outline-offset: 1px; border-color: var(--acc); }
+.send { justify-self: start; min-height: 46px; padding: 0 26px; border: 0; border-radius: 99px; background: var(--acc); color: var(--bg); font: 600 16px var(--sans); cursor: pointer; transition: scale .2s; } .send:hover { scale: 1.04; }
+@media (max-width: 700px) { .scene { width: 200%; margin: 2vw 0 0 -60%; } .write, form { grid-template-columns: 1fr; } }
+.errorlist { margin: 0; padding: 0; list-style: none; color: light-dark(#b3303d, #f0919a); }

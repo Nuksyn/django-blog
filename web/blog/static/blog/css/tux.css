@@ -1,0 +1,14 @@
+/* Tux the postman and his van, for 404, Contact and Thank you. The shared part is in scene.css. */
+.scene { --wood: light-dark(#d6c4b2, #4a3b30); --wood-line: light-dark(#92785f, #a78a70); --lilac: color-mix(in srgb, var(--acc) 30%, var(--bg)); }
+.scene text { fill: var(--ink); stroke: none; font-family: var(--mono); font-weight: 500; text-anchor: middle; }
+.ground { fill: light-dark(#dfeee0, #1d3029); stroke: light-dark(#8dbb9b, #3d6a55); }
+.leaf { fill: light-dark(#c4e2cb, #28493b); stroke: light-dark(#5f9f78, #5b9b7a); }
+.van { fill: var(--soft2); } .stripe { fill: none; stroke: var(--acc2); stroke-width: 12; stroke-linecap: butt; } .seam { fill: none; stroke-opacity: .55; } .badge { fill: var(--lilac); stroke: none; }
+.glass { fill: light-dark(#e4f1fb, #22384c); } .lamp { fill: light-dark(#f9e6ae, #f0cf7c); } .bumper { fill: var(--mute); stroke: none; } .arch { fill: light-dark(#57496a, #0e0b12); stroke: none; }
+.tyre { fill: light-dark(#30263d, #0e0b12); } .rim { fill: var(--bg); }
+.belly { fill: light-dark(#fff, #ece7f2); stroke: none; } .scene .tux { fill: light-dark(#7656a8, #8d6cc4); }
+.mailman { stroke-width: .28; }
+.strap { fill: none; stroke: var(--wood-line); stroke-width: .7; } .leather { fill: light-dark(#d9b48c, #8a6546); stroke: light-dark(#92785f, #d1ab86); } .buckle { fill: var(--acc2); stroke: none; }
+.cloth { fill: var(--acc2); stroke: light-dark(#1f665d, #bfeee5); } .peak { fill: light-dark(#30263d, #0e0b12); stroke: none; } .paper { fill: light-dark(#fff, #f3f1f6); } .fold { fill: none; }
+.mailman .paper, .mailman .fold { stroke: light-dark(#7656a8, #7656a8); stroke-width: .22; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; } .actions a { display: flex; align-items: center; min-height: 46px; padding: 0 24px; border: 1px solid var(--acc); border-radius: 99px; color: var(--acc); font-weight: 600; } .actions a:first-child { background: var(--acc); color: var(--bg); }

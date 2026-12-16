@@ -1,0 +1,22 @@
+/* Hero drawing: Tux stranded on the Moon. Shared parts are in scene.css and tux.css. */
+.star { fill: var(--acc); stroke: none; animation: twinkle 2s ease-in-out var(--d) infinite alternate; }
+.shooting { fill: none; stroke: var(--acc2); stroke-width: 4; stroke-dasharray: .25 2; animation: shoot 6s linear infinite; }
+.night { fill: light-dark(#7656a8, #0e0b12); fill-opacity: .14; stroke: none; } .edge { fill: none; }
+.hop { animation: hop 2.8s ease-in-out infinite alternate; }
+.hull { fill: var(--soft2); } .fin { fill: light-dark(#d98a92, #a8505a); } .nozzle { fill: var(--mute); } .belt { fill: none; stroke: var(--acc2); stroke-width: 10; stroke-linecap: butt; } .port { fill: light-dark(#e4f1fb, #22384c); } .crack { fill: none; stroke-width: 2; } .gap { fill: light-dark(#30263d, #0e0b12); stroke-width: 2; } .plaster { fill: light-dark(#f3c9a5, #c98f68); stroke-width: 2; }
+.spark { fill: none; stroke: #f0a53f; stroke-width: 5; animation: blink .7s steps(1) infinite; }
+.puff { fill: var(--mute); stroke: none; opacity: 0; animation: puff 3s ease-out var(--d) infinite; }
+.moon { fill: light-dark(#ded8e6, #4b4457); } .mare { fill: light-dark(#cfc7da, #403a4b); stroke: none; } .rim2 { fill: light-dark(#efebf4, #625a70); stroke-width: 2; stroke-opacity: .55; } .hole { fill: light-dark(#b9afc8, #2f2939); stroke: none; } .step, .shadow { fill: light-dark(#a196b3, #2a2433); stroke: none; } .shadow { opacity: .7; }
+.air { fill: light-dark(#8cc8f0, #6db3ea); fill-opacity: .28; stroke: none; } .sea { fill: light-dark(#8fcaf0, #2f6c9c); stroke: none; } .land { fill: light-dark(#93cf9f, #4f9468); stroke: light-dark(#5f9f78, #86c79b); stroke-width: 2; } .clouds { fill: none; stroke: #fff; stroke-opacity: .85; stroke-width: 9; animation: clouds 14s ease-in-out infinite alternate; }
+.helmet { fill: light-dark(#bfe0f7, #9fd0f5); fill-opacity: .22; stroke: light-dark(#7656a8, #cdb8f0); stroke-width: .4; } .shine { fill: none; stroke: light-dark(#fff, #ece7f2); stroke-width: .6; } .collar { fill: var(--acc2); stroke-width: .25; } .pack { fill: light-dark(#cfc5dd, #51446a); }
+.hose { fill: none; stroke-width: .45; } .box2 { fill: light-dark(#e9e5ef, #cfc5dd); stroke-width: .25; } .screen2 { fill: light-dark(#30263d, #0e0b12); stroke: none; } .b-red { fill: #d9606c; stroke: none; } .b-yellow { fill: #f0b84f; stroke: none; } .b-green { fill: #4fae84; stroke: none; } .beep { animation: blink 1.4s steps(1) infinite; }
+.line { fill: none; stroke: var(--ink); stroke-width: 4; }
+.up { visibility: hidden; }
+.drift, .debris { transform-box: fill-box; transform-origin: center; animation: float 6s ease-in-out infinite alternate; } .drift { animation: drift 8s ease-in-out infinite alternate; } .debris { animation-duration: 11s; }
+@keyframes twinkle { from { opacity: .9; } to { opacity: .2; } }
+@keyframes shoot { 0%, 70% { stroke-dashoffset: .3; } 85%, 100% { stroke-dashoffset: -1.1; } }
+@keyframes drift { from { transform: translate(-8px, 8px) rotate(-5deg); } to { transform: translate(12px, -10px) rotate(7deg); } }
+@keyframes clouds { from { transform: translateX(-26px); } to { transform: translateX(26px); } }
+@keyframes hop { 0%, 35% { transform: none; } to { transform: translateY(-20px); } }
+@keyframes puff { 0% { opacity: 0; } 20% { opacity: .5; } to { opacity: 0; transform: translate(10px, 110px); } }
+@media (max-width: 700px) { .scene { width: 215%; margin: 2vw 0 0 -72%; } .earth { transform: translate(380px, 40px); } }

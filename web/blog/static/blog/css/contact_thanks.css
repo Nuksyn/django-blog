@@ -1,0 +1,11 @@
+/* Thank you: Tux drives off with the letter. Shared parts are in scene.css and tux.css. */
+.road { fill: light-dark(#d5d0dc, #2c2536); stroke: light-dark(#a8a0b4, #4d4260); }
+.lane { fill: none; stroke: light-dark(#fff, #8a7da0); stroke-width: 7; stroke-dasharray: 90 70; animation: lane .7s linear infinite; }
+.spin { animation: spin .7s linear infinite; }
+.wind { fill: none; stroke: var(--acc2); stroke-dasharray: 60 60; animation: wind .5s linear infinite; }
+.down { visibility: hidden; } .up { transform-origin: 16px 7px; animation: hello .4s ease-in-out infinite alternate; }
+.drive { animation: drive 1.6s cubic-bezier(.15, .8, .3, 1) .2s backwards; } .bump { animation: bump .28s ease-in-out infinite alternate; }
+@keyframes lane { to { stroke-dashoffset: 160; } } @keyframes wind { to { stroke-dashoffset: 120; } } @keyframes spin { to { transform: rotate(360deg); } }
+@keyframes hello { from { transform: rotate(14deg); } to { transform: rotate(-8deg); } }
+@keyframes drive { from { transform: translateX(-1400px); } } @keyframes bump { to { transform: translateY(-4px); } }
+@media (max-width: 700px) { .scene { width: 215%; margin: 4vw 0 0 -58%; } }

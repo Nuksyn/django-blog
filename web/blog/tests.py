@@ -1,3 +1,6 @@
+from unittest.mock import patch
+
+from django.core import mail
 from django.test import TestCase
 
 from .models import Category, Page, Post
@@ -75,6 +78,40 @@ class AboutPageTests(TestCase):
 
     def test_about_without_text_is_404(self):
         self.assertEqual(self.client.get("/about/").status_code, 404)
+
+
+class PrivacyPageTests(TestCase):
+    def test_privacy_shows_text_from_database(self):
+        Page.objects.create(title="Privacy", slug="privacy", body="## Hello")
+        self.assertContains(self.client.get("/privacy/"), "<h2>Hello</h2>")
+
+
+class NotFoundPageTests(TestCase):
+    def test_wrong_address_shows_own_404_page(self):
+        response = self.client.get("/nothing-here/")
+        self.assertContains(response, "Tux looked everywhere", status_code=404)
+
+
+class ContactPageTests(TestCase):
+    data = {"name": "Ann", "email": "ann@example.com", "message": "Hello!"}
+
+    def test_valid_message_is_emailed(self):
+        response = self.client.post("/contact/", self.data)
+        self.assertRedirects(response, "/contact/thanks/")
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].reply_to, ["ann@example.com"])
+        self.assertIn("Hello!", mail.outbox[0].body)
+
+    def test_wrong_email_sends_nothing(self):
+        response = self.client.post("/contact/", self.data | {"email": "ann"})
+        self.assertContains(response, "Enter a valid email address")
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_failed_email_keeps_the_text(self):
+        with patch("blog.views.EmailMessage.send", side_effect=ConnectionRefusedError), self.assertLogs("blog.views"):
+            response = self.client.post("/contact/", self.data)
+        self.assertContains(response, "could not be sent")
+        self.assertContains(response, "Hello!")
 
 
 # Create your tests here.

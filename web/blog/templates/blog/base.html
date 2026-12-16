@@ -21,6 +21,8 @@
         {% endfor %}
         {% url 'about' as about_url %}
         <a href="{{ about_url }}"{% if request.path == about_url %} aria-current="true"{% endif %}>About</a>
+        {% url 'contact' as contact_url %}
+        <a href="{{ contact_url }}"{% if contact_url in request.path %} aria-current="true"{% endif %}>Contact</a>
         <button id="theme" type="button" aria-label="Switch between dark and light mode"></button>
       </nav>
     </header>

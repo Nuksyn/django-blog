@@ -1,0 +1,10 @@
+/* Privacy: Tux and the cookie jar. Shared parts are in scene.css and tux.css. */
+.table { fill: color-mix(in srgb, var(--wood) 45%, var(--bg)); stroke: var(--wood-line); }
+.dough { fill: light-dark(#e9bd85, #b98550); stroke: light-dark(#a87643, #e3b57e); } .chip2 { fill: light-dark(#5d3b2a, #3a2318); stroke: none; } .mailman .dough { stroke-width: 2.6; }
+.jar { fill: light-dark(#e4f1fb, #22384c); fill-opacity: .75; stroke: none; } .rim3 { fill: var(--acc2); fill-opacity: 1; stroke: var(--acc); } .gloss { fill: none; stroke: #fff; stroke-opacity: .75; stroke-width: 12; }
+.label { fill: light-dark(#fffaf0, #2f2638); } .lid { fill: var(--acc2); }
+.crumb, .crumb0 { fill: light-dark(#c98f55, #d9a56c); stroke: none; } .crumb { opacity: 0; animation: crumb 2.6s ease-in var(--d) infinite; } .bits { stroke: light-dark(#c98f55, #d9a56c); stroke-width: 8; }
+.up { visibility: hidden; } .mailman { transform-origin: 12px 24px; animation: munch .5s ease-in-out infinite alternate; }
+@keyframes munch { from { transform: none; } to { transform: scaleY(.985) rotate(.6deg); } }
+@keyframes crumb { 0% { opacity: 0; } 10% { opacity: 1; } 70% { opacity: 1; } to { opacity: 0; transform: translate(6px, 168px); } }
+@media (max-width: 700px) { .scene { width: 200%; margin: 4vw 0 0 -66%; } }
