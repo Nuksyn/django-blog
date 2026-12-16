@@ -55,4 +55,16 @@ class PostPageTests(TestCase):
         response = self.client.get("/linux/hello/")
         self.assertContains(response, "<h2>Hello</h2>")
 
+    def test_draft_is_not_listed(self):
+        Post.objects.create(
+            title="Secret",
+            slug="secret",
+            category=self.category,
+            body="## secret",
+            status=Post.Status.DRAFT,
+        )
+        response = self.client.get("/linux/")
+        self.assertNotContains(response, "Secret")
+
+
 # Create your tests here.
