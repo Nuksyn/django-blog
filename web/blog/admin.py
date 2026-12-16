@@ -3,7 +3,8 @@ from .models import Category, Post
 
 
 admin.site.register(Category)
-admin.site.register(Post)
-
+@admin.register(Post)
+class PostAdmin(admin.ModelAdmin):
+    list_display = ["title", "category", "status", "published_at"]
 
 # Register your models here.

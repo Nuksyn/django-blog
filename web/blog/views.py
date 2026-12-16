@@ -1,12 +1,9 @@
 from django.shortcuts import render
-from django.http import HttpResponse
 
 from .models import Post
 
 
 def home(request):
-    posts = Post.objects.filter(status=Post.Status.PUBLISHED)
-    titles = ", ".join(post.title for post in posts)
-    return HttpResponse(titles)
-
+    posts = Post.objects.filter(status=Post.Status.PUBLISHED).order_by("-published_at")
+    return render(request, "blog/home.html", {"posts": posts})
 # Create your views here.

@@ -1,4 +1,6 @@
 from django.db import models
+from django.utils import timezone
+
 
 
 class Category(models.Model):
@@ -35,7 +37,12 @@ class Post(models.Model):
 
     status = models.CharField(max_length=10, choices=Status, default=Status.DRAFT)
 
+    def save(self, *args, **kwargs):
+        if self.status == self.Status.PUBLISHED and self.published_at is None:
+            self.published_at = timezone.now()
+        super().save(*args, **kwargs)
 
 
     def __str__(self):
         return self.title
+
