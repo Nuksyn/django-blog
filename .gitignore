@@ -1,5 +1,6 @@
 # Private project notes (server and security details)
 __pycache__
+*.swp
 db.sqlite3
 CLAUDE.md
 .venv
