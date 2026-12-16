@@ -1,4 +1,5 @@
 from django.db import models
+from django.urls import reverse
 from django.utils import timezone
 
 
@@ -18,6 +19,14 @@ class Category(models.Model):
     def __str__(self):
         return self.name
 
+    def get_path(self):
+        if self.parent is None:
+            return self.slug
+
+        return f"{self.parent.get_path()}/{self.slug}"
+
+    def get_absolute_url(self):
+        return reverse("page", args=[self.get_path()])
 
 
 class Post(models.Model):
@@ -41,6 +50,9 @@ class Post(models.Model):
         if self.status == self.Status.PUBLISHED and self.published_at is None:
             self.published_at = timezone.now()
         super().save(*args, **kwargs)
+
+    def get_absolute_url(self):
+        return reverse("page", args=[f"{self.category.get_path()}/{self.slug}"])
 
 
     def __str__(self):

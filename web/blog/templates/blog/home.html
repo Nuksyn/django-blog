@@ -2,12 +2,5 @@
 
 {% block content %}
   <h1>Latest posts</h1>
-  {% for post in posts %}
-    <h2><a href="{% url 'post' post.slug %}">{{ post.title }}</a></h2>
-    <p>{{ post.category.name }}</p>
-    <p>{{ post.published_at|date:"j F Y" }}</p>
-    <p>{{ post.body|truncatewords:30 }}</p>
-  {% empty %}
-    <p>No posts yet.</p>
-  {% endfor %}
+  {% include "blog/_post_list.html" %}
 {% endblock %}

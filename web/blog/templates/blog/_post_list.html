@@ -1,0 +1,8 @@
+{% for post in posts %}
+  <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+  <p><a href="{{ post.category.get_absolute_url }}">{{ post.category.name }}</a></p>
+  <p>{{ post.published_at|date:"j F Y" }}</p>
+  <p>{{ post.body|truncatewords:30 }}</p>
+{% empty %}
+  <p>No posts yet.</p>
+{% endfor %}

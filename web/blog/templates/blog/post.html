@@ -5,7 +5,7 @@
 {% block content %}
   <p><a href="{% url 'home' %}">All posts</a></p>
   <h1>{{ post.title }}</h1>
-  <p>{{ post.category.name }}</p>
+  <p><a href="{{ post.category.get_absolute_url }}">{{ post.category.name }}</a></p>
   <p>{{ post.published_at|date:"j F Y" }}</p>
   {{ post.body|linebreaks }}
 {% endblock %}
