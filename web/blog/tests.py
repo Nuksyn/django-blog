@@ -43,4 +43,16 @@ class PostPageTests(TestCase):
         response = self.client.get("/banana/hello/")
         self.assertRedirects(response, "/linux/hello/")
 
+
+    def test_markdown_becomes_html(self):
+        Post.objects.create(
+            title="Hello",
+            slug="hello",
+            category=self.category,
+            body="## Hello",
+            status=Post.Status.PUBLISHED,
+        )
+        response = self.client.get("/linux/hello/")
+        self.assertContains(response, "<h2>Hello</h2>")
+
 # Create your tests here.

@@ -1,6 +1,7 @@
 from django.db import models
 from django.urls import reverse
 from django.utils import timezone
+import markdown
 
 
 
@@ -42,6 +43,7 @@ class Post(models.Model):
         related_name="posts",
     )
     body = models.TextField()
+    body_html = models.TextField(blank=True, editable=False)
     published_at = models.DateTimeField(null=True, blank=True)
 
     status = models.CharField(max_length=10, choices=Status, default=Status.DRAFT)
@@ -49,6 +51,7 @@ class Post(models.Model):
     def save(self, *args, **kwargs):
         if self.status == self.Status.PUBLISHED and self.published_at is None:
             self.published_at = timezone.now()
+        self.body_html = markdown.markdown(self.body, extensions=["extra"])
         super().save(*args, **kwargs)
 
     def get_absolute_url(self):
