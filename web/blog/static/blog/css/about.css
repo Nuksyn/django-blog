@@ -1,0 +1,47 @@
+/* Hero drawing: my desk. The shared part is in scene.css. */
+.scene { --wood: light-dark(#d6c4b2, #4a3b30); --wood-line: light-dark(#92785f, #a78a70); --red: light-dark(#f0c9c9, #4d2a30); --lilac: color-mix(in srgb, var(--acc) 30%, var(--bg)); }
+.floor { fill: color-mix(in srgb, var(--wood) 35%, var(--bg)); stroke: var(--wood-line); stroke-opacity: .5; }
+.wood { fill: var(--wood); stroke: var(--wood-line); }
+.scene text { fill: var(--ink); stroke: none; font-family: var(--mono); font-weight: 500; text-anchor: middle; }
+.paper.red { fill: var(--red); } .paper.dark { fill: var(--lilac); } .paper.teal { fill: var(--soft2); } .paper.blue { fill: light-dark(#d2e6f8, #1c3348); } .paper.tan { fill: color-mix(in srgb, var(--wood) 55%, var(--bg)); } .paper.pink { fill: light-dark(#f9dfe6, #43283a); }
+.wrap1 { fill: light-dark(#f6efe2, #3d382f); } .hole { fill: light-dark(#4a3d5c, #0e0b12); stroke-width: 2; } .eye { fill: light-dark(#6db3ea, #7cc0f2); stroke: none; }
+.scan { fill: light-dark(#2f4a68, #0f1d2b); } .skull { fill: light-dark(#8fb4d4, #3f617f); stroke: light-dark(#e6f2fc, #a9cbe8); } .brain { fill: light-dark(#dcebf8, #86abc9); stroke: light-dark(#2f4a68, #0f1d2b); } .fold { fill: none; stroke: light-dark(#2f4a68, #0f1d2b); }
+.mask { fill: var(--lilac); }
+.doll { fill: var(--bg); stroke-width: 2.5; } .doll.odd { fill: light-dark(#4a3d5c, #0e0b12); } .check { fill: none; stroke: var(--acc2); stroke-width: 5; } .cross { fill: none; stroke: light-dark(#cc4f5c, #e8707c); stroke-width: 9; } .fly { fill: none; }
+.flame { fill: light-dark(#f3c08f, #a8673a); }  .shell { fill: light-dark(#ead9ac, #6b5a30); }
+.light { fill: light-dark(#f7dc8c, #f5d98a); opacity: .45; stroke: none; } .shade { fill: var(--acc2); }
+.pin { fill: var(--acc2); stroke: none; }
+.wing { fill-opacity: .7; stroke-width: 2; } .flag { fill: light-dark(#d98a92, #a8505a); }
+.heart { fill: light-dark(#d98a92, #a8505a); }
+.inside { fill: color-mix(in srgb, var(--wood) 45%, var(--bg)); stroke: var(--wood-line); }
+.pop.hang { transform-origin: 50% 0; }
+.bk.v { fill: var(--lilac); } .bk.t { fill: var(--soft2); } .bk.p { fill: var(--panel); } .bk.r { fill: var(--red); }
+/* the screen: seven quick jobs in a row. Each one is typed, prints its output and is cleared by the next. */
+.screen, .hide { fill: var(--code-bg); } .hide, .job .screen { stroke: none; }
+.scene .job text { fill: var(--code-ink); fill-opacity: .5; font-size: 9.5px; font-weight: 400; text-anchor: start; white-space: pre; }
+.scene .job .cmd { fill: #66c7b8; fill-opacity: .8; }
+.job { opacity: 0; animation: job 11.2s step-end var(--d) infinite; } .job:first-child { opacity: 1; }
+.typing { transform: translateX(300px); animation: typing 11.2s var(--d) infinite; }
+.out { transform: translateY(200px); animation: out 11.2s var(--d) infinite; }
+.roll { animation: roll 11.2s var(--d) infinite; }
+@keyframes job { 0% { opacity: 1; } 14.29%, 100% { opacity: 0; } }
+@keyframes typing { 0% { transform: none; animation-timing-function: steps(18); } 3.57%, 100% { transform: translateX(200px); } }
+@keyframes out { 0%, 4.29% { transform: none; animation-timing-function: steps(17); } 7.14%, 100% { transform: translateY(187px); } }
+@keyframes roll { 0%, 6.86% { transform: none; animation-timing-function: steps(25); } 13.14%, 100% { transform: translateY(var(--up)); } }
+.sole { fill: var(--acc2); } .stripe { fill: none; stroke: var(--acc2); stroke-width: 6; }
+.me { stroke-width: 7; } .me circle { stroke-width: 6; }
+.band { fill: none; stroke: var(--acc2); stroke-width: 8; } .cup { fill: var(--acc2); stroke: none; }
+.chair { fill: var(--lilac); }
+.nod { transform-origin: 950px 300px; animation: nod .55s ease-in-out infinite alternate; }
+.type { animation: type .16s ease-in-out infinite alternate; } .type.other { animation: type .21s ease-in-out infinite alternate-reverse; }
+.note { fill: var(--acc2); stroke: var(--acc2); animation: note 4s ease-out infinite; } .note-line { fill: none; }
+@keyframes nod { from { transform: rotate(-4deg); } to { transform: rotate(4deg) translateY(3px); } }
+@keyframes type { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+@keyframes note { from { opacity: 0; transform: translate(0, 10px); } 25% { opacity: 1; } to { opacity: 0; transform: translate(26px, -90px) rotate(14deg); } }
+/* phones: zoom in on the desk; the posters and shoes move in */
+@media (max-width: 700px) {
+  .scene { width: 190%; margin: 13vw 0 0 -45%; overflow: visible; }
+  .scene .poster { transform: translate(var(--px), var(--py)); }
+  .scene .case { display: none; }
+  .scene .shoes { transform: translateX(30px); }
+}

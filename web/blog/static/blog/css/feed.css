@@ -1,0 +1,10 @@
+/* Makes /feed/ readable when a person opens it in a browser. Feed readers ignore this file. */
+:root { color-scheme: light dark; display: block; min-height: 100vh; padding: 60px 24px; background: light-dark(#f3f1f6, #17131d); color: light-dark(#2a2234, #ece7f2); font: 16px/1.6 system-ui, sans-serif; }
+channel { display: block; max-width: 720px; margin: auto; }
+channel > * { display: none; }
+channel > title { display: block; font: 500 44px/1.2 Georgia, serif; }
+channel > title::after { content: "This is the RSS feed. Copy this page's address into a feed reader app, and new posts will show up there by themselves."; display: block; margin: 12px 0 30px; padding: 14px 20px; border-radius: 12px; background: light-dark(#dcefeb, #1c3935); color: light-dark(#2a6e65, #66c7b8); font: 16px/1.6 system-ui, sans-serif; }
+item { display: block; padding: 16px 0; border-bottom: 1px solid light-dark(#ddd7e6, #352c42); }
+item > * { display: none; }
+item > title { display: block; font: 500 20px Georgia, serif; }
+item > link, item > pubDate { display: block; font-size: 14px; color: light-dark(#6c6279, #a69cb5); }

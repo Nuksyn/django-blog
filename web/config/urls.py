@@ -27,5 +27,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home, name='home'),
     path('feed/', LatestPostsFeed(), name='feed'),
+    path('about/', views.about, name='about'),
     path('<path:path>/', views.page, name='page'),
 ]

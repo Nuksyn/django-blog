@@ -64,3 +64,16 @@ class Post(models.Model):
     def __str__(self):
         return self.title
 
+
+class Page(models.Model):
+    title = models.CharField(max_length=200)
+    slug = models.SlugField(unique=True)
+    body = models.TextField()
+    body_html = models.TextField(blank=True, editable=False)
+
+    def save(self, *args, **kwargs):
+        self.body_html = markdown.markdown(self.body, extensions=["extra"])
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.title

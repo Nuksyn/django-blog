@@ -71,3 +71,16 @@ code, pre, .mono { font-family: var(--mono); }
 .article blockquote { margin: 24px 0; padding: 2px 20px; border-left: 3px solid var(--acc2); color: var(--mute); }
 .article table { display: block; overflow-x: auto; border-collapse: collapse; }
 .article th, .article td { padding: 8px 14px; border-bottom: 1px solid var(--line); text-align: left; }
+
+/* Footer: always at the bottom of the screen, also on short pages */
+body { display: flex; flex-direction: column; min-height: 100vh; }
+.wrap { width: 100%; flex: 1; }
+.footer { padding: 40px 24px 32px; border-top: 1px solid var(--line); background: var(--panel); text-align: center; color: var(--mute); font-size: 14px; }
+.footer-title { margin: 0 0 16px; font: 500 24px var(--serif); color: var(--ink); }
+.footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 24px; margin: 26px 0 12px; }
+.footer nav a:hover { color: var(--acc); }
+.social { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.social a, .social span { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 99px; background: var(--bg); color: var(--ink); font-size: 15px; transition: scale .2s, border-color .2s; }
+.social a:hover { scale: 1.05; border-color: var(--acc); color: var(--acc); }
+.social svg { width: 19px; height: 19px; fill: var(--acc); }
+.social span { border-style: dashed; background: none; color: var(--mute); } .social span svg { fill: var(--mute); } .social small { font: 12px var(--mono); }

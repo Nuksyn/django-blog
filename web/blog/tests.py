@@ -1,6 +1,6 @@
 from django.test import TestCase
 
-from .models import Category, Post
+from .models import Category, Page, Post
 
 
 class PostPageTests(TestCase):
@@ -65,6 +65,16 @@ class PostPageTests(TestCase):
         )
         response = self.client.get("/linux/")
         self.assertNotContains(response, "Secret")
+
+
+class AboutPageTests(TestCase):
+    def test_about_shows_text_from_database(self):
+        Page.objects.create(title="About me", slug="about", body="## Hello")
+        response = self.client.get("/about/")
+        self.assertContains(response, "<h2>Hello</h2>")
+
+    def test_about_without_text_is_404(self):
+        self.assertEqual(self.client.get("/about/").status_code, 404)
 
 
 # Create your tests here.

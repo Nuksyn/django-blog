@@ -1,10 +1,15 @@
-from .models import Post, Category
+from .models import Page, Post, Category
 from django.shortcuts import get_object_or_404, render, redirect
 
 
 def home(request):
     posts = Post.objects.filter(status=Post.Status.PUBLISHED).order_by("-published_at")
     return render(request, "blog/home.html", {"posts": posts})
+
+
+def about(request):
+    about_page = get_object_or_404(Page, slug="about")
+    return render(request, "blog/about.html", {"page": about_page})
 
 
 def page(request, path):
