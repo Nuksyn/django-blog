@@ -15,7 +15,7 @@ class PostPageTests(TestCase):
             body="Text",
             status=Post.Status.PUBLISHED,
         )
-        response = self.client.get("/posts/hello/")
+        response = self.client.get("/linux/hello/")
         self.assertEqual(response.status_code, 200)
 
 
@@ -29,10 +29,18 @@ class PostPageTests(TestCase):
             body="Text",
             status=Post.Status.DRAFT,
         )
-        response = self.client.get("/posts/hello/")
+        response = self.client.get("/linux/hello/")
         self.assertEqual(response.status_code, 404)
 
-        # 2. open its page
-        # 3. check the status code
+    def test_wrong_address_redirects(self):
+        Post.objects.create(
+            title="Hello",
+            slug="hello",
+            category=self.category,
+            body="Text",
+            status=Post.Status.PUBLISHED,
+        )
+        response = self.client.get("/banana/hello/")
+        self.assertRedirects(response, "/linux/hello/")
 
 # Create your tests here.
