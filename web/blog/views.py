@@ -5,7 +5,7 @@ from django.core.mail import EmailMessage
 from django.shortcuts import get_object_or_404, render, redirect
 
 from .forms import ContactForm
-from .models import Page, Post, Category
+from .models import Page, Post, Category, ContactMessage
 
 logger = logging.getLogger(__name__)
 
@@ -29,6 +29,12 @@ def contact(request):
     form = ContactForm(request.POST or None)
     if form.is_valid():
         data = form.cleaned_data
+        ContactMessage.objects.create(
+            name=data["name"],
+            email=data["email"],
+            message=data["message"],
+            ip_address=request.META["REMOTE_ADDR"],
+        )
         email = EmailMessage(
             subject="New message from the blog",
             body=f"From: {data['name']} <{data['email']}>\n\n{data['message']}",
@@ -38,10 +44,9 @@ def contact(request):
         try:
             email.send()
         except OSError:  # covers SMTP errors, refused connections and timeouts
-            logger.exception("Contact email was not sent")
-            form.add_error(None, "Sorry, your message could not be sent. Please try again later.")
-        else:
-            return redirect("contact_thanks")
+            logger.exception("Contact email was not sent, the message is in the admin")
+        return redirect("contact_thanks")
+
     return render(request, "blog/contact.html", {"form": form})
 
 

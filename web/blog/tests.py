@@ -3,7 +3,7 @@ from unittest.mock import patch
 from django.core import mail
 from django.test import TestCase
 
-from .models import Category, Page, Post
+from .models import Category, ContactMessage, Page, Post
 
 
 class PostPageTests(TestCase):
@@ -107,11 +107,13 @@ class ContactPageTests(TestCase):
         self.assertContains(response, "Enter a valid email address")
         self.assertEqual(len(mail.outbox), 0)
 
-    def test_failed_email_keeps_the_text(self):
+    def test_failed_email_still_saves_the_message(self):
         with patch("blog.views.EmailMessage.send", side_effect=ConnectionRefusedError), self.assertLogs("blog.views"):
             response = self.client.post("/contact/", self.data)
-        self.assertContains(response, "could not be sent")
-        self.assertContains(response, "Hello!")
+        self.assertRedirects(response, "/contact/thanks/")
+        saved = ContactMessage.objects.get()  # fails unless there is exactly one
+        self.assertEqual(saved.message, "Hello!")
+        self.assertEqual(saved.ip_address, "127.0.0.1")
 
 
 # Create your tests here.
