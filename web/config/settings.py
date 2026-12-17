@@ -132,9 +132,18 @@ STATIC_URL = 'static/'
 
 MAILERS = {
     'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+        'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+        'OPTIONS': {
+            'host': env("EMAIL_HOST"),
+            'port': env.int("EMAIL_PORT"),
+            'username': env("EMAIL_USER"),
+            'password': env("EMAIL_PASSWORD"),
+            'use_ssl': True,
+            'timeout': 10,
+        },
     },
 }
-
+# The "from" address: must be the mailbox we log in with
+DEFAULT_FROM_EMAIL = env("EMAIL_USER")
 # Who gets the messages from the contact form
 CONTACT_EMAIL = env("CONTACT_EMAIL", default="me@localhost")
