@@ -115,5 +115,10 @@ class ContactPageTests(TestCase):
         self.assertEqual(saved.message, "Hello!")
         self.assertEqual(saved.ip_address, "127.0.0.1")
 
+    def test_bot_message_is_not_saved_or_emailed(self):
+        with self.assertLogs("blog.views"):
+            response = self.client.post("/contact/", self.data | {"website": "lol"})
+        self.assertRedirects(response, "/contact/thanks/")
+        self.assertEqual(ContactMessage.objects.count(), 0)
+        self.assertEqual(len(mail.outbox), 0)
 
-# Create your tests here.

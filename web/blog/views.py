@@ -29,6 +29,9 @@ def contact(request):
     form = ContactForm(request.POST or None)
     if form.is_valid():
         data = form.cleaned_data
+        if data["website"]:  # honeypot: people can't see this field
+            logger.warning("Contact form bot from %s", request.META["REMOTE_ADDR"])  # optional
+            return redirect("contact_thanks")
         ContactMessage.objects.create(
             name=data["name"],
             email=data["email"],

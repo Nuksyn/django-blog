@@ -45,7 +45,7 @@
       {% csrf_token %}
       {% if form.non_field_errors %}<div class="wide" role="alert">{{ form.non_field_errors }}</div>{% endif %}
       {% for field in form %}
-        <div{% if field.name == "message" %} class="wide"{% endif %}><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>
+        <div{% if field.name == "message" %} class="wide"{% elif field.name == "website" %} class="website-field" aria-hidden="true"{% endif %}><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>
       {% endfor %}
       <button class="send" type="submit">Send it with Tux</button>
     </form>
