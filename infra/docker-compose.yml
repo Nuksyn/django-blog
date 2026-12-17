@@ -15,5 +15,19 @@ services:
     mem_limit: 512m
     cpus: 1.0
 
+  web:
+    build: ../web
+    restart: unless-stopped
+    env_file: ../.env
+    environment:
+      POSTGRES_HOST: db
+      DEBUG: "False"
+    ports:
+      - "127.0.0.1:8001:8000"
+    depends_on:
+      - db
+    mem_limit: 512m
+    cpus: 1.0
+
 volumes:
   pgdata:
