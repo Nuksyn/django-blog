@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block title %}{{ category.name }}{% endblock %}
-{% block css %}{% if not category.parent %}<link rel="stylesheet" href="{% static 'blog/css/scene.css' %}">{% endif %}<link rel="stylesheet" href="{% static 'blog/css/health.css' %}?v=2">{% endblock %}
+{% block css %}{% if not category.parent %}<link rel="stylesheet" href="{% static 'blog/css/scene.css' %}">{% endif %}<link rel="stylesheet" href="{% static 'blog/css/health.css' %}">{% endblock %}
 
 {% block hero %}
   {% if not category.parent %}
