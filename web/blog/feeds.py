@@ -4,7 +4,7 @@ from .models import Post
 
 
 class LatestPostsFeed(Feed):
-    title = "My blog"
+    title = "Pace & Port"
     link = "/"
     description = "Latest posts"
 
