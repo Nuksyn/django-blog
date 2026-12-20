@@ -1,5 +1,18 @@
 name: nikola-blog
 
+x-web: &web
+  build: ../web
+  image: nikola-blog-web
+  restart: unless-stopped
+  env_file: ../.env
+  environment:
+    POSTGRES_HOST: db
+    DEBUG: "False"
+  depends_on:
+    - db
+  mem_limit: 512m
+  cpus: 1.0
+
 services:
   db:
     image: postgres:17
@@ -16,18 +29,14 @@ services:
     cpus: 1.0
 
   web:
-    build: ../web
-    restart: unless-stopped
-    env_file: ../.env
-    environment:
-      POSTGRES_HOST: db
-      DEBUG: "False"
+    <<: *web
     ports:
       - "127.0.0.1:8001:8000"
-    depends_on:
-      - db
-    mem_limit: 512m
-    cpus: 1.0
+
+  web2:
+    <<: *web
+    ports:
+      - "127.0.0.1:8002:8000"
 
 volumes:
   pgdata:
