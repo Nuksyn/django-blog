@@ -115,6 +115,10 @@ class ContactPageTests(TestCase):
         self.assertEqual(saved.message, "Hello!")
         self.assertEqual(saved.ip_address, "127.0.0.1")
 
+    def test_saves_the_ip_nginx_passes_on(self):
+        self.client.post("/contact/", self.data, HTTP_X_REAL_IP="203.0.113.7")
+        self.assertEqual(ContactMessage.objects.get().ip_address, "203.0.113.7")
+
     def test_bot_message_is_not_saved_or_emailed(self):
         with self.assertLogs("blog.views"):
             response = self.client.post("/contact/", self.data | {"website": "lol"})

@@ -10,6 +10,11 @@ from .models import Page, Post, Category, ContactMessage
 logger = logging.getLogger(__name__)
 
 
+def client_ip(request):
+    # Nginx sets X-Real-IP to the visitor's address; runserver on the laptop has no Nginx.
+    return request.META.get("HTTP_X_REAL_IP", request.META["REMOTE_ADDR"])
+
+
 def home(request):
     posts = Post.objects.filter(status=Post.Status.PUBLISHED).order_by("-published_at")
     return render(request, "blog/home.html", {"posts": posts})
@@ -30,13 +35,13 @@ def contact(request):
     if form.is_valid():
         data = form.cleaned_data
         if data["website"]:  # honeypot: people can't see this field
-            logger.warning("Contact form bot from %s", request.META["REMOTE_ADDR"])  # optional
+            logger.warning("Contact form bot from %s", client_ip(request))  # optional
             return redirect("contact_thanks")
         ContactMessage.objects.create(
             name=data["name"],
             email=data["email"],
             message=data["message"],
-            ip_address=request.META["REMOTE_ADDR"],
+            ip_address=client_ip(request),
         )
         email = EmailMessage(
             subject="New message from the blog",
