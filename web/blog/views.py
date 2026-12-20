@@ -69,11 +69,11 @@ def page(request, path):
     category = Category.objects.filter(slug=slug).first()
     if category:
         if request.path != category.get_absolute_url():
-            return redirect(category)
+            return redirect(category, permanent=True)
         posts = category.posts.filter(status=Post.Status.PUBLISHED).order_by("-published_at")
         return render(request, [f"blog/{section}_category.html", "blog/category.html"], {"category": category, "posts": posts})
 
     post = get_object_or_404(Post, slug=slug, status=Post.Status.PUBLISHED)
     if request.path != post.get_absolute_url():
-        return redirect(post)
+        return redirect(post, permanent=True)
     return render(request, [f"blog/{section}_post.html", "blog/post.html"], {"post": post})

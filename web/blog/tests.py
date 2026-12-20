@@ -44,7 +44,7 @@ class PostPageTests(TestCase):
             status=Post.Status.PUBLISHED,
         )
         response = self.client.get("/banana/hello/")
-        self.assertRedirects(response, "/linux/hello/")
+        self.assertRedirects(response, "/linux/hello/", status_code=301)
 
 
     def test_markdown_becomes_html(self):
