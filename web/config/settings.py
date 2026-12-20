@@ -149,7 +149,7 @@ MAILERS = {
             'port': env.int("EMAIL_PORT"),
             'username': env("EMAIL_USER"),
             'password': env("EMAIL_PASSWORD"),
-            'use_ssl': True,
+            'use_tls': True,
             'timeout': 10,
         },
     },
