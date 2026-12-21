@@ -5,3 +5,8 @@
   .scene .right, .scene .left { display: none; }
   .scene .tux { transform: translate(1318px, 400px) scale(4.7); }
 }
+
+/* empty state, until the first project post exists */
+.empty { max-width: 60ch; padding: 10px 0 20px; }
+.empty h2 { margin: 0 0 8px; font-size: 30px; }
+.empty p { margin: 0; color: var(--mute); }

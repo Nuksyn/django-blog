@@ -1,13 +1,13 @@
 /* Tech pages: side menu next to the text, and the brain map on top of /tech/. */
 
 .docs { display: grid; grid-template-columns: 230px 1fr; gap: 40px; align-items: start; }
-.side { border-right: 1px solid var(--line); padding-right: 16px; font: 14px var(--mono); }
+.side { order: -1; border-right: 1px solid var(--line); padding-right: 16px; font-size: 14px; line-height: 1.35; }
 .side ul { list-style: none; margin: 0; padding: 0; }
-.side ul ul ul { padding-left: 12px; }
-.side summary { margin: 12px 0 4px; color: var(--acc); cursor: pointer; }
-.side summary a:hover { text-decoration: underline; }
-.side .post a { display: block; padding: 4px 10px; border-radius: 7px; color: var(--mute); }
-.side .post a:hover, .side a[aria-current] { color: var(--ink); background: var(--soft2); }
+.side a { display: block; border-radius: 7px; }
+.side .root > a { margin-bottom: 4px; padding: 4px 10px; font: 600 16px var(--serif); }
+.side .cat > a { margin: 14px 0 2px; padding: 4px 10px; color: var(--acc); font-weight: 600; }
+.side .post a { padding: 5px 10px; color: var(--mute); }
+.side a:hover, .side a[aria-current] { color: var(--ink); background: var(--soft2); }
 @media (max-width: 760px) {
   .docs { grid-template-columns: 1fr; }
   .side { order: 2; border-right: 0; border-top: 1px solid var(--line); padding: 20px 0 0; }
@@ -19,7 +19,7 @@
 .map-title h1 { margin: 0; font-size: clamp(34px, 5vw, 54px); }
 .map-title p { margin: 4px 0 0; color: var(--mute); }
 .map { margin: 0; }
-.map svg { display: block; width: 100%; height: clamp(420px, 62vh, 680px); }
+.map svg { display: block; width: 100%; height: clamp(320px, 50vh, 420px); }
 .map line { stroke: var(--acc); stroke-opacity: .35; stroke-width: 1.2; }
 .map a { cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
 .map circle { fill: var(--mute); stroke: var(--bg); stroke-width: 2; }
@@ -35,13 +35,12 @@
 .map .focus g > circle:not(.on) { opacity: 0; }
 .map .focus a:not(.on), .map .focus line:not(.on) { opacity: .15; }
 .map line.on { stroke-opacity: 1; }
-.map figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; padding: 0 24px 18px; font-size: 14px; color: var(--mute); }
+.map figcaption { max-width: 1080px; margin: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; padding: 0 24px 18px; font-size: 14px; color: var(--mute); }
 .map figcaption i { display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 50%; background: var(--mute); }
 .map figcaption .main { background: var(--ink); }
 .map figcaption .sub { background: var(--acc); }
-#pause { margin-left: auto; padding: 3px 12px; border: 1px solid var(--mute); border-radius: 99px; background: none; color: var(--ink); font: 12px var(--mono); cursor: pointer; }
-#pause:hover { border-color: var(--ink); }
 @media (max-width: 700px) {
+  .map, .map-title p { display: none; }   /* too small to read on phones; the list below does the job */
   .map .post text { display: none; }
   .map .post.on text { display: inline; }
 }

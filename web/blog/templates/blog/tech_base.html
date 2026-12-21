@@ -5,13 +5,14 @@
 
 {% block content %}
   <div class="docs">
+    <div>{% block main %}{% endblock %}</div>
+    {# after the article in the page, so keyboard and screen reader users reach the post first; CSS shows it on the left #}
     <nav class="side" aria-label="Tech articles">
-      <ul id="tree">
+      <ul>
         {% for section in sections %}
           {% if section.slug == "tech" %}{% include "blog/_tree.html" with category=section kind="root" %}{% endif %}
         {% endfor %}
       </ul>
     </nav>
-    <main>{% block main %}{% endblock %}</main>
   </div>
 {% endblock %}

@@ -46,14 +46,15 @@
 {% endblock %}
 
 {% block content %}
-  {% if category.parent %}
-    <p class="kicker"><a href="{{ category.parent.get_absolute_url }}">{{ category.parent.name }}</a></p>
-    <h1 class="page-title">{{ category.name }}</h1>
+  {% include "blog/_tabs.html" %}
+  {% if not posts and not category.parent and not category.children.all %}
+    {# until the first project post is published #}
+    <div class="empty">
+      <h2>The first write-up is on its way</h2>
+      <p>It's about this site itself: how a visit travels from your browser through the server to the two web containers and the database, and how I keep it all running.</p>
+      <div class="actions"><a href="{% url 'about' %}">Read about me</a><a href="https://github.com/Nuksyn">My GitHub</a></div>
+    </div>
+  {% else %}
+    {% include "blog/_category.html" %}
   {% endif %}
-  {% if posts or not category.children.all %}
-    {% include "blog/_post_list.html" %}
-  {% endif %}
-  {% for child in category.children.all %}
-    {% if child.published_posts %}{% include "blog/_post_list.html" with posts=child.published_posts %}{% endif %}
-  {% endfor %}
 {% endblock %}

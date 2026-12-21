@@ -11,4 +11,3 @@
 .strap { fill: none; stroke: var(--wood-line); stroke-width: .7; } .leather { fill: light-dark(#d9b48c, #8a6546); stroke: light-dark(#92785f, #d1ab86); } .buckle { fill: var(--acc2); stroke: none; }
 .cloth { fill: var(--acc2); stroke: light-dark(#1f665d, #bfeee5); } .peak { fill: light-dark(#30263d, #0e0b12); stroke: none; } .paper { fill: light-dark(#fff, #f3f1f6); } .fold { fill: none; }
 .mailman .paper, .mailman .fold { stroke: light-dark(#7656a8, #7656a8); stroke-width: .22; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; } .actions a { display: flex; align-items: center; min-height: 46px; padding: 0 24px; border: 1px solid var(--acc); border-radius: 99px; color: var(--acc); font-weight: 600; } .actions a:first-child { background: var(--acc); color: var(--bg); }

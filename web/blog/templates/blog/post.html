@@ -1,5 +1,9 @@
 {% extends "blog/base.html" %}
+{% load static %}
 
 {% block title %}{{ post.title }}{% endblock %}
+{% block meta %}{% include "blog/_post_meta.html" %}{% endblock %}
 
 {% block content %}{% include "blog/_post.html" %}{% endblock %}
+
+{% block js %}<script src="{% static 'blog/js/copy.js' %}"></script>{% endblock %}

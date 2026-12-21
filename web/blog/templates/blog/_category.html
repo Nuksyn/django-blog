@@ -1,7 +1,10 @@
+{# A section's own posts first, then one heading per topic with its posts. Used by Tech, Health and Projects. #}
 {% if posts or not category.children.all %}
-  {% include "blog/_post_list.html" %}
+  {% include "blog/_post_list.html" with hide_chip=True %}
 {% endif %}
 {% for child in category.children.all %}
-  <h2 class="group-title"><a href="{{ child.get_absolute_url }}">{{ child.name }}</a></h2>
-  {% include "blog/_post_list.html" with posts=child.published_posts %}
+  {% if child.published_posts %}
+    <h2 class="group-title"><a href="{{ child.get_absolute_url }}">{{ child.name }}</a></h2>
+    {% include "blog/_post_list.html" with posts=child.published_posts hide_chip=True %}
+  {% endif %}
 {% endfor %}

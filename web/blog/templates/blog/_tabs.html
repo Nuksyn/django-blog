@@ -1,0 +1,16 @@
+{# Section pages: on a topic page the topic is the heading; one pill per topic. "All" is the section itself. #}
+{# shortcut: handles two levels (section > sub-category), extend if a sub-category ever gets children #}
+{% with top=category.parent|default:category %}
+  {% if category.parent %}
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ top.get_absolute_url }}">{{ top.name }}</a> /</nav>
+    <h1 class="page-title">{{ category.name }}</h1>
+  {% endif %}
+  {% if top.children.all %}
+    <nav class="tabs" aria-label="{{ top.name }} topics">
+      <a href="{{ top.get_absolute_url }}"{% if category == top %} aria-current="page"{% endif %}>All</a>
+      {% for child in top.children.all %}
+        <a href="{{ child.get_absolute_url }}"{% if category == child %} aria-current="page"{% endif %}>{{ child.name }}</a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+{% endwith %}

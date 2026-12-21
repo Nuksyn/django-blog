@@ -9,7 +9,7 @@
   --mute: light-dark(#6c6279, #a69cb5);
   --line: light-dark(#ddd7e6, #352c42);
   --acc: light-dark(#7656a8, #b99de6);
-  --acc2: light-dark(#2f8f83, #66c7b8);
+  --acc2: light-dark(#21706a, #66c7b8);   /* light value darkened so small teal text passes 4.5:1 */
   --soft2: light-dark(#dcefeb, #1c3935);
   --code-bg: light-dark(#30263d, #0e0b12);
   --code-ink: #f3f1f6;
@@ -24,52 +24,104 @@
 body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); }
 img, svg { max-width: 100%; }
 a { color: inherit; text-decoration: none; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -.01em; line-height: 1.15; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -.01em; line-height: 1.15; text-wrap: balance; }
+p, li { text-wrap: pretty; }   /* no lone last word on its own line */
 code, pre, .mono { font-family: var(--mono); }
 ::selection { background: var(--acc); color: var(--bg); }
-:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }   /* accent, so it shows on filled buttons too */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+/* "Pause motion" (theme.js): the hero drawings show their finished state, like reduced motion */
+[data-motion="off"] .top *, [data-motion="off"] .top *::before { animation: none !important; transition: none !important; }
+
+/* Skip link: hidden until a keyboard user tabs to it */
+.skip { position: absolute; left: 16px; top: -60px; z-index: 10; padding: 10px 16px; border-radius: 0 0 10px 10px; background: var(--ink); color: var(--bg); }
+.skip:focus { top: 0; }
 
 .wrap { max-width: 1080px; margin: auto; padding: 0 24px 90px; }
 .muted { color: var(--mute); }
 .accent { color: var(--acc); }
-.kicker { margin: 0 0 6px; font: 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--acc2); }
+/* Where a post sits (Tech / Linux), above its title */
+.crumbs { margin: 0 0 4px; font-size: 14px; color: var(--mute); }
+.crumbs a { color: var(--acc); }
+.crumbs a:hover { text-decoration: underline; }
+.meta { margin: 0 0 28px; font-size: 14px; color: var(--mute); font-variant-numeric: tabular-nums; }
 .page-title { font-size: clamp(36px, 5vw, 56px); margin: 6px 0 10px; }
 
 /* Header */
 .header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: baseline; justify-content: space-between; max-width: 1080px; margin: auto; padding: 28px 24px 36px; }
 .brand { font: 600 22px var(--serif); }
 .brand::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .45em; border-radius: 50%; background: var(--acc); }
-.header nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 18px; font-size: 14px; color: var(--mute); }
-#theme { align-self: center; width: 17px; height: 17px; padding: 0; border: 2px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); color: inherit; cursor: pointer; }
+.header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; font-size: 14px; color: var(--mute); }
+.header nav a { padding: 11px 0; }   /* taller tap target, same look */
+@media (max-width: 420px) { .header nav { gap: 0 13px; } }
+/* the toggle looks 17px wide but takes taps on 44x44 */
+#theme { display: grid; place-items: center; width: 44px; height: 44px; margin: -6px -13px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+#theme::before { content: ""; width: 17px; height: 17px; border: 2px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); box-sizing: border-box; transition: rotate .3s; }
+#theme[aria-pressed="true"]::before { rotate: 180deg; }
 #theme:hover { color: var(--acc); }
 .header nav a:hover { color: var(--acc); }
-.header nav a[aria-current] { color: var(--ink); box-shadow: 0 2px 0 var(--acc2); }
+.header nav a[aria-current] { color: var(--ink); text-decoration: underline 2px var(--acc2); text-underline-offset: 7px; }
+
+/* Pause motion: an icon next to the theme toggle, only on pages with a hero drawing */
+#motion { display: none; }
+body:has(.scene, .map) #motion { display: grid; place-items: center; width: 44px; height: 44px; margin: -6px -13px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+#motion::before { content: ""; width: 12px; height: 14px; border-inline: 4px solid currentColor; box-sizing: border-box; }
+#motion[aria-pressed="true"]::before { width: 13px; border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+#motion:hover { color: var(--acc); }
+
+/* Call-to-action buttons (Home hero, 404): the first one is filled */
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; } .actions a { display: flex; align-items: center; min-height: 46px; padding: 0 24px; border: 1px solid var(--acc); border-radius: 99px; color: var(--acc); font-weight: 600; } .actions a:first-child { background: var(--acc); color: var(--bg); }
+.actions a:hover { background: var(--acc); color: var(--bg); }
+
+/* Sub-category pills on section pages (_tabs.html) */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 30px 0 10px; }
+.tabs a { padding: 7px 16px; border: 1px solid color-mix(in srgb, var(--mute) 50%, var(--bg)); border-radius: 99px; font-size: 14px; }
+.tabs a:hover { border-color: var(--acc); }
+.tabs a[aria-current] { border-color: var(--acc); background: var(--acc); color: var(--bg); }
 
 /* Category labels */
 .chip { display: inline-block; font: 12px var(--mono); padding: 2px 9px; border-radius: 99px; background: var(--soft2); color: var(--acc2); }
 
 /* One post per row */
-.post-row { display: grid; grid-template-columns: 120px 1fr auto; gap: 14px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.post-list { display: grid; grid-template-columns: auto 1fr auto; column-gap: 18px; }
+.post-list.plain { grid-template-columns: 1fr auto; }   /* under a heading or on a page that already names the category */
+.post-list > p { grid-column: 1 / -1; }
+/* each row shares the list's columns, so the chip column is as wide as the widest chip */
+.post-row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; padding: 15px 0; border-bottom: 1px solid var(--line); }
 .post-row .chip { justify-self: start; }
 .post-row b { font: 500 19px var(--serif); }
 .post-row:hover b { color: var(--acc); }
-@media (max-width: 600px) { .post-row { grid-template-columns: 1fr; } }
+.post-row time { font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 600px) { .post-list, .post-list.plain { grid-template-columns: 1fr; } .post-row { gap: 4px; } }
 
 .group-title { font-size: 26px; margin: 44px 0 6px; }
 .group-title a:hover { color: var(--acc); }
 
 /* Article text, made from Markdown */
-.article { max-width: 70ch; }
+.article { max-width: 31em; font-size: 17px; line-height: 1.7; }   /* about 75 characters a line (DM Sans is narrow, so ch would allow ~95) */
+.article pre, .article table { font-size: 14px; }
 .article a { color: var(--acc); text-decoration: underline; }
 .article h2 { font-size: 28px; margin: 1.6em 0 .5em; }
-.article pre { margin: 24px 0 28px; padding: 14px 20px; overflow-x: auto; border-radius: 12px; background: var(--code-bg); color: var(--code-ink); font-size: 14px; line-height: 1.7; }
+.article pre { margin: 24px 0 28px; padding: 14px 20px; overflow-x: auto; border: 1px solid light-dark(transparent, var(--line)); border-radius: 12px; background: var(--code-bg); color: var(--code-ink); font-size: 14px; line-height: 1.7; }
+.article pre { position: relative; }
+.copy { position: absolute; top: 8px; right: 8px; padding: 3px 10px; border: 1px solid color-mix(in srgb, var(--code-ink) 30%, transparent); border-radius: 99px; background: var(--code-bg); color: var(--code-ink); font: 12px var(--sans); cursor: pointer; opacity: .75; }
+.copy:hover, .copy:focus-visible { opacity: 1; }
 .article :not(pre) > code { padding: 1px 6px; border-radius: 6px; background: var(--panel); font-size: .9em; }
 .article blockquote { margin: 24px 0; padding: 2px 20px; border-left: 3px solid var(--acc2); color: var(--mute); }
 .article table { display: block; overflow-x: auto; border-collapse: collapse; }
+/* After the article: who wrote it, more to read, a way to reach me */
+.post-end { max-width: calc(31em * 17 / 16); margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--line); }
+.post-end a { color: var(--acc); }
+.post-end a:hover { text-decoration: underline; }
+.post-end h2 { margin: 30px 0 8px; font-size: 22px; }
+.more { margin: 0; padding: 0; list-style: none; }
+.more li:nth-child(n+4) { display: none; }   /* the loop may leave four when the current post is not among the newest */
+.more li { padding: 7px 0; border-bottom: 1px solid var(--line); }
+.more a { color: var(--ink); font: 500 18px var(--serif); }
+.post-end .muted { margin-top: 24px; }
 .article th, .article td { padding: 8px 14px; border-bottom: 1px solid var(--line); text-align: left; }
 
 /* Footer: always at the bottom of the screen, also on short pages */
@@ -80,7 +132,6 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 .footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 24px; margin: 26px 0 12px; }
 .footer nav a:hover { color: var(--acc); }
 .social { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.social a, .social span { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 99px; background: var(--bg); color: var(--ink); font-size: 15px; transition: scale .2s, border-color .2s; }
+.social a { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 99px; background: var(--bg); color: var(--ink); font-size: 15px; transition: scale .2s, border-color .2s; }
 .social a:hover { scale: 1.05; border-color: var(--acc); color: var(--acc); }
 .social svg { width: 19px; height: 19px; fill: var(--acc); }
-.social span { border-style: dashed; background: none; color: var(--mute); } .social span svg { fill: var(--mute); } .social small { font: 12px var(--mono); }

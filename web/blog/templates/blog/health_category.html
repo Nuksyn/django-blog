@@ -43,19 +43,6 @@
 {% endblock %}
 
 {% block content %}
-  {% with top=category.parent|default:category %}
-    {% if category.parent %}<h1 class="page-title">{{ top.name }}</h1>{% endif %}
-    <nav class="tabs" aria-label="{{ top.name }} topics">
-      <a href="{{ top.get_absolute_url }}"{% if category == top %} aria-current="page"{% endif %}>All</a>
-      {% for child in top.children.all %}
-        <a href="{{ child.get_absolute_url }}"{% if category == child %} aria-current="page"{% endif %}>{{ child.name }}</a>
-      {% endfor %}
-    </nav>
-  {% endwith %}
-  {% if posts or not category.children.all %}
-    {% include "blog/_post_list.html" %}
-  {% endif %}
-  {% for child in category.children.all %}
-    {% if child.published_posts %}{% include "blog/_post_list.html" with posts=child.published_posts %}{% endif %}
-  {% endfor %}
+  {% include "blog/_tabs.html" %}
+  {% include "blog/_category.html" %}
 {% endblock %}

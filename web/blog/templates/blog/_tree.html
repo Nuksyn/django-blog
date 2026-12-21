@@ -1,13 +1,12 @@
 <li class="{{ kind }}">
-  <details open>
-    <summary><a href="{{ category.get_absolute_url }}"{% if request.path == category.get_absolute_url %} aria-current="page"{% endif %}>{{ category.name }}</a></summary>
-    <ul>
-      {% for child in category.children.all %}
-        {% include "blog/_tree.html" with category=child kind="cat" %}
-      {% endfor %}
-      {% for post in category.published_posts %}
-        <li class="post"><a href="{{ post.get_absolute_url }}"{% if request.path == post.get_absolute_url %} aria-current="page"{% endif %}>{{ post.title }}</a></li>
-      {% endfor %}
-    </ul>
-  </details>
+  <a href="{{ category.get_absolute_url }}"{% if request.path == category.get_absolute_url %} aria-current="page"{% endif %}>{{ category.name }}</a>
+  {# on posts, only the current topic shows its articles; the map (full=True) gets everything #}
+  {% if full or kind == "root" or category.get_absolute_url in request.path %}<ul>
+    {% for post in category.published_posts %}
+      <li class="post"><a href="{{ post.get_absolute_url }}"{% if request.path == post.get_absolute_url %} aria-current="page"{% endif %}>{{ post.title }}</a></li>
+    {% endfor %}
+    {% for child in category.children.all %}
+      {% include "blog/_tree.html" with category=child kind="cat" %}
+    {% endfor %}
+  </ul>{% else %}<ul></ul>{% endif %}
 </li>

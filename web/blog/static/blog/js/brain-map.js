@@ -5,9 +5,9 @@
   const make = (tag, parent) => parent.appendChild(document.createElementNS('http://www.w3.org/2000/svg', tag));
   const lineLayer = make('g', svg), nodeLayer = make('g', svg);
 
-  // 1. Read the side menu (_tree.html): each <li> is a dot, each nesting is a line. Same URL twice = same dot.
+  // 1. Read the article tree (_tree.html, hidden on /tech/): each <li> is a dot, each nesting is a line. Same URL twice = same dot.
   function read(li, parent, depth) {
-    const link = li.querySelector(':scope > a, :scope > details > summary > a');
+    const link = li.querySelector(':scope > a');
     let n = byUrl.get(link.href);
     if (!n) {
       const post = li.classList.contains('post'), el = make('a', nodeLayer);
@@ -29,7 +29,7 @@
       parent.near.add(n);
       n.near.add(parent);
     }
-    const kids = [...li.querySelectorAll(':scope > details > ul > li')].map(child => read(child, n, depth + 1));
+    const kids = [...li.querySelectorAll(':scope > ul > li')].map(child => read(child, n, depth + 1));
     // starting direction: each end of a branch gets the next slice of the circle, a parent points between its children
     n.slice ??= kids.length ? kids.reduce((sum, k) => sum + k.slice, 0) / kids.length : ends++;
     return n;
@@ -70,8 +70,7 @@
     n.y = clamp(y, n.r + 8, H - n.r - 26);
   }
   // 3. Motion: grow branch by branch, then float, while signals run along the lines.
-  const pause = document.querySelector('#pause');
-  let calm = matchMedia('(prefers-reduced-motion: reduce)').matches, visible = true, running = false;
+  let calm = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off', visible = true, running = false;
   let clock = calm ? 9 : 0, last = 0;   // seconds of motion shown so far, 9 = intro already over
   function draw() {
     nodes.forEach((n, i) => {
@@ -105,10 +104,11 @@
   function setCalm(value) {
     calm = value;
     svg.classList.toggle('calm', calm);
-    pause.textContent = calm ? 'Play motion' : 'Pause motion';
     wake();
   }
-  pause.addEventListener('click', () => setCalm(!calm));
+  // the header's pause button (theme.js) sets data-motion on <html>; follow it
+  new MutationObserver(() => setCalm(document.documentElement.dataset.motion === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches))
+    .observe(document.documentElement, { attributeFilter: ['data-motion'] });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }).observe(svg);   // rest when scrolled away
   function layout() {
     W = svg.clientWidth; H = svg.clientHeight;

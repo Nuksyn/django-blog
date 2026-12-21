@@ -1,5 +1,21 @@
 <article class="article">
-  <p class="kicker"><a href="{{ post.category.get_absolute_url }}">{{ post.category.name }}</a> · {{ post.published_at|date:"j F Y" }}</p>
+  {# shortcut: shows two levels (section / sub-category), enough for today's categories #}
+  <nav class="crumbs" aria-label="Breadcrumb">
+    {% if post.category.parent %}<a href="{{ post.category.parent.get_absolute_url }}">{{ post.category.parent.name }}</a> / {% endif %}<a href="{{ post.category.get_absolute_url }}">{{ post.category.name }}</a>
+  </nav>
   <h1 class="page-title">{{ post.title }}</h1>
+  <p class="meta"><time datetime="{{ post.published_at|date:'Y-m-d' }}">{{ post.published_at|date:"j M Y" }}</time></p>
   {{ post.body_html|safe }}
 </article>
+<aside class="post-end" aria-label="After the article">
+  <p class="author"><b>Written by Nikola.</b> Ten years in web hosting support, now moving into sysadmin and DevOps, and running this site myself. <a href="{% url 'about' %}">About me →</a></p>
+  {% if post.category.published_posts.count > 1 %}
+    <h2>More in {{ post.category.name }}</h2>
+    <ul class="more">
+      {% for other in post.category.published_posts|slice:":4" %}
+        {% if other != post %}<li><a href="{{ other.get_absolute_url }}">{{ other.title }}</a></li>{% endif %}
+      {% endfor %}
+    </ul>
+  {% endif %}
+  <p class="muted">Found a mistake, or stuck on a step? <a href="{% url 'contact' %}">Write to me</a>.</p>
+</aside>

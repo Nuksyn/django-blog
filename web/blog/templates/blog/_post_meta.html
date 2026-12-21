@@ -1,0 +1,7 @@
+{# Search results and shared links: the post's own title and its first words #}
+{% with desc=post.body_html|striptags|truncatewords:26 %}
+  <meta name="description" content="{{ desc }}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{ post.title }}">
+  <meta property="og:description" content="{{ desc }}">
+{% endwith %}

@@ -3,34 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Nuksyn{% endblock %}</title>
+  <title>{% block title_full %}{% block title %}{% endblock %} · Nuksyn{% endblock %}</title>
+  {% block meta %}
+    <meta name="description" content="Nikola's blog on Linux, networking, coding and running, in plain words. 10 years keeping websites alive. Now building and running my own.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Nuksyn">
+    <meta property="og:description" content="Nikola's blog on Linux, networking, coding and running, in plain words. 10 years keeping websites alive. Now building and running my own.">
+  {% endblock %}
+  <meta property="og:site_name" content="Nuksyn">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;600&family=DM+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;600&family=DM+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="{% static 'blog/css/site.css' %}">
   {% block css %}{% endblock %}
   <link rel="alternate" type="application/rss+xml" title="Nuksyn" href="{% url 'feed' %}">
   <script src="{% static 'blog/js/theme.js' %}"></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <div class="top">
     <header class="header">
       <a class="brand" href="{% url 'home' %}">Nuksyn</a>
-      <nav>
+      <nav aria-label="Main">
         {% for section in sections %}
-          <a href="{{ section.get_absolute_url }}"{% if section.get_absolute_url in request.path %} aria-current="true"{% endif %}>{{ section.name }}</a>
+          <a href="{{ section.get_absolute_url }}"{% if request.path == section.get_absolute_url %} aria-current="page"{% elif section.get_absolute_url in request.path %} aria-current="true"{% endif %}>{{ section.name }}</a>
         {% endfor %}
         {% url 'about' as about_url %}
-        <a href="{{ about_url }}"{% if request.path == about_url %} aria-current="true"{% endif %}>About</a>
+        <a href="{{ about_url }}"{% if request.path == about_url %} aria-current="page"{% endif %}>About</a>
         {% url 'contact' as contact_url %}
-        <a href="{{ contact_url }}"{% if contact_url in request.path %} aria-current="true"{% endif %}>Contact</a>
-        <button id="theme" type="button" aria-label="Switch between dark and light mode"></button>
+        <a href="{{ contact_url }}"{% if request.path == contact_url %} aria-current="page"{% elif contact_url in request.path %} aria-current="true"{% endif %}>Contact</a>
+        <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Dark mode"></button>
+        <button id="motion" type="button" aria-label="Pause motion" aria-pressed="false" title="Pause motion"></button>
       </nav>
     </header>
     {% block hero %}{% endblock %}
   </div>
-  <div class="wrap">
+  <main class="wrap" id="main">
     {% block content %}{% endblock %}
-  </div>
+  </main>
   {% include "blog/_footer.html" %}
   {% block js %}{% endblock %}
 </body>

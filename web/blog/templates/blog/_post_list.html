@@ -1,9 +1,12 @@
-{% for post in posts %}
-  <a class="post-row" href="{{ post.get_absolute_url }}">
-    <span class="chip">{{ post.category.name }}</span>
-    <b>{{ post.title }}</b>
-    <span class="mono muted">{{ post.published_at|date:"M d, Y" }}</span>
-  </a>
-{% empty %}
-  <p>No posts yet.</p>
-{% endfor %}
+{# The chip names the category; it is left out where the page or a heading already names it. #}
+<div class="post-list{% if hide_chip or category.parent %} plain{% endif %}">
+  {% for post in posts %}
+    <a class="post-row" href="{{ post.get_absolute_url }}">
+      {% if not hide_chip and not category.parent %}<span class="chip">{{ post.category.name }}</span>{% endif %}
+      <b>{{ post.title }}</b>
+      <time class="muted" datetime="{{ post.published_at|date:'Y-m-d' }}">{{ post.published_at|date:"j M Y" }}</time>
+    </a>
+  {% empty %}
+    <p>No posts here yet.</p>
+  {% endfor %}
+</div>

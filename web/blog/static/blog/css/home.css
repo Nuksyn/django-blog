@@ -1,35 +1,36 @@
-/* Home page: the scrolling strip of cards and the columns below it. */
+/* Home page: the hero (who I am, the way a visit travels through this site) and the posts below it. */
 
-.home-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
-.home-top h1 { font-size: clamp(36px, 5vw, 58px); font-style: italic; margin: 4px 0 0; }
-.strip-buttons { display: flex; gap: 8px; }
-.strip-buttons button { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--ink); font-size: 18px; cursor: pointer; transition: background .2s, color .2s; }
-.strip-buttons button:hover { background: var(--acc); border-color: var(--acc); color: var(--bg); }
+.hero .title { max-width: calc(1080px); }
+.hero .title h1 { max-width: 17ch; font-size: clamp(32px, 4.4vw, 52px); text-wrap: balance; }
+.hero .title p { max-width: 54ch; margin-top: 14px; font-size: 17px; }
+.hero .title p { max-width: 44ch; }
+.hero .stack { margin: 0; }
+.hero .scene { margin-top: 0; }
+.stack figcaption { max-width: 1080px; margin: 0 auto; padding: 10px 24px 14px; font-size: 14px; color: var(--mute); text-align: right; }
+.stack figcaption a { color: var(--acc); white-space: nowrap; }
+.stack figcaption a:hover { text-decoration: underline; }
+/* wide screens: text on the left, the drawing on the right, in the same row */
+@media (min-width: 1000px) {
+  .hero { display: grid; }
+  .hero > * { grid-area: 1 / 1; }
+  .hero .stack { align-self: end; margin-top: 40px; }
+  .hero .title { width: 100%; padding-bottom: 40px; }
+}
+/* phones: zoom in on the drawing */
+@media (max-width: 700px) {
+  .hero .scene { width: 200%; margin: -70px 0 0 -99%; }
+  .stack figcaption { text-align: left; }
+}
 
-/* The strip. strip.js tilts the cards and marks the middle one with .on */
-.strip-box { --card: 300px; }
-/* as wide as the screen, although it sits inside .wrap */
-.strip { display: flex; gap: 20px; overflow-x: auto; overscroll-behavior-x: contain; margin: 0 calc(50% - 50vw); padding: 50px calc(50vw - var(--card) / 2); scrollbar-width: none; outline: none; }
-.strip::-webkit-scrollbar { display: none; }
-.strip:focus-visible { outline: 2px dashed var(--acc); outline-offset: -6px; }
-.card { flex: 0 0 var(--card); height: 340px; display: flex; flex-direction: column; gap: 10px; padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg); box-shadow: 0 30px 50px -36px rgba(0, 0, 0, .45); transition: box-shadow .3s, border-color .3s; will-change: transform; overflow-wrap: anywhere; }
-.card b { font: 500 26px/1.2 var(--serif); }
-.card:hover b { color: var(--acc); }
-.card time { margin-top: auto; font: 12px var(--mono); color: var(--mute); }
-.card.on { border-color: var(--acc2); box-shadow: 0 0 0 1px var(--acc2), 0 30px 70px -26px var(--acc2); }
-.rail { max-width: 240px; height: 3px; margin: 0 auto; border-radius: 9px; background: var(--line); overflow: hidden; }
-.rail i { display: block; height: 100%; background: linear-gradient(90deg, var(--acc), var(--acc2)); transform-origin: 0; scale: calc(.12 + var(--p, 0) * .88) 1; }
-.hint { margin: 14px 0 0; text-align: center; font: 12px var(--mono); color: var(--mute); }
+.group-title.first { margin-top: 20px; }
 
-/* One column per main category */
-.columns { display: grid; grid-template-columns: 1fr 1.3fr; gap: 0 50px; }
-@media (max-width: 800px) { .columns { grid-template-columns: 1fr; } }
-.column-top { display: flex; justify-content: space-between; align-items: baseline; margin: 70px 0 18px; }
-.column-top h2 { font-size: 30px; margin: 0; }
-.column-top a { font: 13px var(--mono); color: var(--acc2); }
-.column-top a:hover { text-decoration: underline; }
-.line { display: flex; flex-direction: column; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.line b { font: 500 18px var(--serif); }
-.line:hover b { color: var(--acc); }
-.group { margin: 18px 0; }
-.group .line { padding: 8px 0; }
+/* Browse by topic: one column per section, its topics with a post count */
+.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 50px; margin-top: 60px; }
+.columns h2 { margin: 0 0 10px; font-size: 30px; }
+.columns h2 a:hover { color: var(--acc); }
+.topic { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.topic b { font: 500 18px var(--serif); }
+.topic:hover b { color: var(--acc); }
+.topic span { font-size: 14px; font-variant-numeric: tabular-nums; }
+.all { display: inline-block; margin: 14px 0 30px; color: var(--acc); font-weight: 600; }
+.all:hover { text-decoration: underline; }

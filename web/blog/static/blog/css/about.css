@@ -45,3 +45,8 @@
   .scene .case { display: none; }
   .scene .shoes { transform: translateX(30px); }
 }
+
+/* after the text: personal profiles, then the way to reach me */
+.elsewhere { justify-content: flex-start; margin: 6px 0 0; }
+.about-end { max-width: calc(31em * 17 / 16); margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--line); }
+.about-end .actions { margin-top: 0; }
