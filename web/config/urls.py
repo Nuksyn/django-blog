@@ -20,7 +20,7 @@ from django.http import Http404
 from django.urls import path
 from django.views.defaults import page_not_found
 from blog.feeds import LatestPostsFeed
-
+from django.conf.urls.static import static
 
 
 from blog import views
@@ -39,3 +39,4 @@ urlpatterns = [
 
 if settings.DEBUG:  # with DEBUG on, Django hides 404.html, so /404/ shows it
     urlpatterns.insert(0, path('404/', page_not_found, {'exception': Http404()}))
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

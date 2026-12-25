@@ -12,6 +12,8 @@ x-web: &web
     - db
   mem_limit: 512m
   cpus: 1.0
+  volumes:
+    - ../web/media:/app/media  # uploads: one folder shared by web and web2, nginx serves it
 
 services:
   db:

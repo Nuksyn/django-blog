@@ -128,6 +128,9 @@ STATIC_URL = 'static/'
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'  # collectstatic copies everything here
 
+MEDIA_URL = 'media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
 if not DEBUG:  # production: file names change with their content
     STORAGES = {
         'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
