@@ -101,7 +101,8 @@ body:has(.scene, .map) #motion { display: grid; place-items: center; width: 44px
 .group-title a:hover { color: var(--acc); }
 
 /* Article text, made from Markdown */
-.article { max-width: 31em; font-size: 17px; line-height: 1.7; }   /* about 75 characters a line (DM Sans is narrow, so ch would allow ~95) */
+.post-page { max-width: calc(37em * 17 / 16); margin: auto; }   /* centres a post that has no side menu; same width as .article */
+.article { max-width: 37em; font-size: 17px; line-height: 1.7; }   /* about 90 characters a line (DM Sans is narrow, so ch would allow more) */
 .article pre, .article table { font-size: 14px; }
 .article a { color: var(--acc); text-decoration: underline; }
 .article h2 { font-size: 28px; margin: 1.6em 0 .5em; }
@@ -113,7 +114,7 @@ body:has(.scene, .map) #motion { display: grid; place-items: center; width: 44px
 .article blockquote { margin: 24px 0; padding: 2px 20px; border-left: 3px solid var(--acc2); color: var(--mute); }
 .article table { display: block; overflow-x: auto; border-collapse: collapse; }
 /* After the article: who wrote it, more to read, a way to reach me */
-.post-end { max-width: calc(31em * 17 / 16); margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--line); }
+.post-end { max-width: calc(37em * 17 / 16); margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--line); }
 .post-end a { color: var(--acc); }
 .post-end a:hover { text-decoration: underline; }
 .post-end h2 { margin: 30px 0 8px; font-size: 22px; }
