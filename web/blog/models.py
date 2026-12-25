@@ -1,7 +1,12 @@
+from io import BytesIO
+from pathlib import Path
+
+from django.core.files.base import ContentFile
 from django.db import models
 from django.urls import reverse
 from django.utils import timezone
 import markdown
+from PIL import Image as PILImage, ImageOps
 
 
 
@@ -94,5 +99,23 @@ class Image(models.Model):
     file = models.ImageField(upload_to="posts/%Y/%m/")
     uploaded_at = models.DateTimeField(auto_now_add=True)
 
+    MAX_WIDTH = 1200
+
+    def save(self, *args, **kwargs):
+        if self.file and not self.file._committed:  # a new upload, not a title-only edit
+            self.file = shrink_to_webp(self.file, self.MAX_WIDTH)
+        super().save(*args, **kwargs)
+
     def __str__(self):
         return self.title
+
+
+def shrink_to_webp(upload, max_width):
+    """Resize to max_width, save as WebP. EXIF/GPS and other metadata are not copied over."""
+    img = ImageOps.exif_transpose(PILImage.open(upload))  # apply phone rotation before EXIF is dropped
+    if img.width > max_width:
+        img = img.resize((max_width, round(img.height * max_width / img.width)), PILImage.LANCZOS)
+    img = img.convert("RGBA" if img.has_transparency_data else "RGB")
+    buf = BytesIO()
+    img.save(buf, "WEBP", quality=85)
+    return ContentFile(buf.getvalue(), name=f"{Path(upload.name).stem}.webp")

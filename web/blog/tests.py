@@ -1,9 +1,13 @@
+import tempfile
+from io import BytesIO
 from unittest.mock import patch
 
 from django.core import mail
-from django.test import TestCase
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import TestCase, override_settings
+from PIL import Image as PILImage
 
-from .models import Category, ContactMessage, Page, Post
+from .models import Category, ContactMessage, Image, Page, Post
 
 
 class PostPageTests(TestCase):
@@ -126,3 +130,33 @@ class ContactPageTests(TestCase):
         self.assertEqual(ContactMessage.objects.count(), 0)
         self.assertEqual(len(mail.outbox), 0)
 
+
+
+@override_settings(MEDIA_ROOT=tempfile.mkdtemp())
+class ImageUploadTests(TestCase):
+    def upload(self, size, fmt="JPEG"):
+        exif = PILImage.Exif()
+        exif[0x010F] = "SecretPhone"  # camera make: metadata that must not survive
+        buf = BytesIO()
+        PILImage.new("RGB", size, "red").save(buf, fmt, exif=exif)
+        return Image.objects.create(title="t", file=SimpleUploadedFile(f"photo.{fmt.lower()}", buf.getvalue()))
+
+    def test_big_image_is_shrunk_to_webp_without_metadata(self):
+        image = self.upload((3000, 2000))
+        with PILImage.open(image.file.path) as saved:
+            self.assertEqual(saved.format, "WEBP")
+            self.assertEqual(saved.size, (1200, 800))
+            self.assertNotIn("exif", saved.info)
+        self.assertTrue(image.file.name.endswith(".webp"))
+
+    def test_small_image_keeps_its_size(self):
+        image = self.upload((400, 300))
+        with PILImage.open(image.file.path) as saved:
+            self.assertEqual(saved.size, (400, 300))
+
+    def test_title_edit_does_not_reprocess_the_file(self):
+        image = self.upload((400, 300))
+        name = image.file.name
+        image.title = "new"
+        image.save()
+        self.assertEqual(image.file.name, name)
